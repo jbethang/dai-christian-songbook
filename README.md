@@ -1,11 +1,11 @@
-# DAI Christian Ng’äi Cauk — v1.13.2 web update
+# DAI Christian Ng’äi Cauk — v1.13.3 web update
 
 <div align="center">
 <img src="dist/icon-192.png" width="112" alt="DAI Christian Songbook icon" />
 
 ### Christian songbook for the Dai-speaking community
 
-**259 song lyrics · 108 supplied Sol-fa scores · Offline · Setlists · Bible and sermon notes · Dai Smart Assistant**
+**259 song lyrics · 108 supplied Sol-fa scores · Offline · Setlists · Bible and sermon notes · Song Finder**
 
 [![Download APK](https://img.shields.io/badge/ANDROID-DOWNLOAD_APK-218838?style=for-the-badge&logo=android)](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.13.2/dai-songbook-v1.13.2-android.apk)
 [![Web App](https://img.shields.io/badge/WEB-OPEN_APP-185abd?style=for-the-badge)](https://jbethang.github.io/dai-christian-songbook/)
@@ -32,9 +32,9 @@ Web v1.13.2 adds ten selectable themes, 21 uniquely color-coded song categories,
 
 Four refined themes, locally installed Noto reading fonts with serif/sans/device choices, a more prominent search bar, compact worship tools, and book details inside Settings. Noto font license: [SIL OFL](dist/fonts/LICENSE.txt). Original lyric and Sol-fa content is unchanged.
 
-## Dai Smart Assistant (web v1.7)
+## Song Finder (web v1.7)
 
-Use the Smart Assistant button to search by Dai title, song number (including Burmese digits), a remembered lyric or a printed song group. It ranks local catalog matches, tolerates some spelling differences, and suggests a setlist that you can review and save. It is privacy-preserving local retrieval, not a generative AI chatbot: there is no external API, account, remote model or fabricated text. Notes and queries stay on the device.
+Use the Song Finder button to search by Dai title, song number (including Burmese digits), a remembered lyric or a printed song group. It ranks local catalog matches, tolerates some spelling differences, and suggests a setlist that you can review and save. Search uses the locally bundled song catalog; there is no external API or account. Notes and queries stay on the device.
 
 The original signed Android v1.6 APK remains available in the v1.6 release. The v1.13.2 Android Worship edition uses a separate application ID so it can coexist with v1.6. The native release is built and signed separately; check the latest release assets. Android users can use the current web installation for the latest assistant.
 
