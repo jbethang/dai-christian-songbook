@@ -235,3 +235,58 @@ button.ui-icon.primary::before,a.ui-icon.primary::before{background:currentColor
 .source-info p{margin:6px 0}
 @media(max-width:365px){.template-grid{gap:7px}.template-card small{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.template-card{transition:none}}
+
+/* Color-coded 21 printed hymn categories. Titles and number chips match their category. */
+[data-group-color="0"]{--group-ink:#21734b;--group-wash:#e8f8f0;--group-edge:#6bc79b;}
+:root[data-theme=dark] [data-group-color="0"]{--group-ink:#b5eed2;--group-wash:#263b31;--group-edge:#5aaf86;}
+[data-group-color="1"]{--group-ink:#214773;--group-wash:#e8eff8;--group-edge:#6b96c7;}
+:root[data-theme=dark] [data-group-color="1"]{--group-ink:#b5cfee;--group-wash:#26303b;--group-edge:#5a82af;}
+[data-group-color="2"]{--group-ink:#592173;--group-wash:#f3e8f8;--group-edge:#aa6bc7;}
+:root[data-theme=dark] [data-group-color="2"]{--group-ink:#dcb5ee;--group-wash:#34263b;--group-edge:#945aaf;}
+[data-group-color="3"]{--group-ink:#733c21;--group-wash:#f8ede8;--group-edge:#c78a6b;}
+:root[data-theme=dark] [data-group-color="3"]{--group-ink:#eec8b5;--group-wash:#3b2d26;--group-edge:#af765a;}
+[data-group-color="4"]{--group-ink:#732143;--group-wash:#f8e8ee;--group-edge:#c76b91;}
+:root[data-theme=dark] [data-group-color="4"]{--group-ink:#eeb5cc;--group-wash:#3b262f;--group-edge:#af5a7d;}
+[data-group-color="5"]{--group-ink:#21736c;--group-wash:#e8f8f6;--group-edge:#6bc7bf;}
+:root[data-theme=dark] [data-group-color="5"]{--group-ink:#b5eee9;--group-wash:#263b39;--group-edge:#5aafa8;}
+[data-group-color="6"]{--group-ink:#735d21;--group-wash:#f8f3e8;--group-edge:#c7ae6b;}
+:root[data-theme=dark] [data-group-color="6"]{--group-ink:#eedeb5;--group-wash:#3b3526;--group-edge:#af995a;}
+[data-group-color="7"]{--group-ink:#2b2173;--group-wash:#eae8f8;--group-edge:#766bc7;}
+:root[data-theme=dark] [data-group-color="7"]{--group-ink:#bbb5ee;--group-wash:#28263b;--group-edge:#645aaf;}
+[data-group-color="8"]{--group-ink:#347321;--group-wash:#ebf8e8;--group-edge:#81c76b;}
+:root[data-theme=dark] [data-group-color="8"]{--group-ink:#c2eeb5;--group-wash:#2b3b26;--group-edge:#6eaf5a;}
+[data-group-color="9"]{--group-ink:#732721;--group-wash:#f8e9e8;--group-edge:#c7716b;}
+:root[data-theme=dark] [data-group-color="9"]{--group-ink:#eeb8b5;--group-wash:#3b2726;--group-edge:#af5f5a;}
+[data-group-color="10"]{--group-ink:#216173;--group-wash:#e8f4f8;--group-edge:#6bb3c7;}
+:root[data-theme=dark] [data-group-color="10"]{--group-ink:#b5e1ee;--group-wash:#26363b;--group-edge:#5a9daf;}
+[data-group-color="11"]{--group-ink:#732162;--group-wash:#f8e8f4;--group-edge:#c76bb5;}
+:root[data-theme=dark] [data-group-color="11"]{--group-ink:#eeb5e2;--group-wash:#3b2637;--group-edge:#af5a9e;}
+[data-group-color="12"]{--group-ink:#5a7321;--group-wash:#f3f8e8;--group-edge:#abc76b;}
+:root[data-theme=dark] [data-group-color="12"]{--group-ink:#dceeb5;--group-wash:#353b26;--group-edge:#96af5a;}
+[data-group-color="13"]{--group-ink:#213473;--group-wash:#e8ebf8;--group-edge:#6b81c7;}
+:root[data-theme=dark] [data-group-color="13"]{--group-ink:#b5c2ee;--group-wash:#262b3b;--group-edge:#5a6eaf;}
+[data-group-color="14"]{--group-ink:#217334;--group-wash:#e8f8eb;--group-edge:#6bc781;}
+:root[data-theme=dark] [data-group-color="14"]{--group-ink:#b5eec2;--group-wash:#263b2b;--group-edge:#5aaf6e;}
+[data-group-color="15"]{--group-ink:#732127;--group-wash:#f8e8e9;--group-edge:#c76b71;}
+:root[data-theme=dark] [data-group-color="15"]{--group-ink:#eeb5b8;--group-wash:#3b2627;--group-edge:#af5a5f;}
+[data-group-color="16"]{--group-ink:#422173;--group-wash:#eee8f8;--group-edge:#906bc7;}
+:root[data-theme=dark] [data-group-color="16"]{--group-ink:#cbb5ee;--group-wash:#2e263b;--group-edge:#7c5aaf;}
+[data-group-color="17"]{--group-ink:#734b21;--group-wash:#f8f0e8;--group-edge:#c79b6b;}
+:root[data-theme=dark] [data-group-color="17"]{--group-ink:#eed2b5;--group-wash:#3b3126;--group-edge:#af865a;}
+[data-group-color="18"]{--group-ink:#21735c;--group-wash:#e8f8f3;--group-edge:#6bc7ad;}
+:root[data-theme=dark] [data-group-color="18"]{--group-ink:#b5eedd;--group-wash:#263b35;--group-edge:#5aaf97;}
+[data-group-color="19"]{--group-ink:#215173;--group-wash:#e8f1f8;--group-edge:#6ba1c7;}
+:root[data-theme=dark] [data-group-color="19"]{--group-ink:#b5d6ee;--group-wash:#26323b;--group-edge:#5a8caf;}
+[data-group-color="20"]{--group-ink:#662173;--group-wash:#f5e8f8;--group-edge:#b96bc7;}
+:root[data-theme=dark] [data-group-color="20"]{--group-ink:#e5b5ee;--group-wash:#38263b;--group-edge:#a35aaf;}
+
+.group-card[data-group-color]{background:var(--group-wash);color:var(--group-ink);border:1px solid color-mix(in srgb,var(--group-edge) 65%,var(--line));border-inline-start:5px solid var(--group-edge);border-radius:14px}
+.group-card[data-group-color] .group-range,.group-card[data-group-color] small{color:var(--group-ink)}
+.group-card[data-group-color]:hover,.group-card[data-group-color].active{background:var(--group-wash);border-color:var(--group-ink);box-shadow:0 0 0 2px color-mix(in srgb,var(--group-edge) 42%,transparent)}
+.group-info[data-group-color]{background:var(--group-wash);color:var(--group-ink);border:1px solid color-mix(in srgb,var(--group-edge) 45%,var(--line));padding:8px 12px;border-radius:11px}
+.entry[data-group-color] .number{background:var(--group-wash);color:var(--group-ink);border-color:color-mix(in srgb,var(--group-edge) 55%,transparent)}
+.entry[data-group-color] strong{color:var(--group-ink)}
+.entry[data-group-color]:hover,.entry[data-group-color].active{background:var(--group-wash);box-shadow:inset 4px 0 var(--group-edge)}
+.entry[data-group-color].active .number{background:var(--group-ink);color:var(--group-wash);border-color:var(--group-ink)}
+.reader[data-group-color] h2{color:var(--group-ink)}
+.group-card:focus-visible,.entry:focus-visible{outline:2px solid var(--group-ink,var(--brand));outline-offset:2px}
