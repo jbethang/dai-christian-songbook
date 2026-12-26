@@ -1,4 +1,4 @@
-# Dai Ng’äi Cauk — Android direct-install project (v1.6)
+# Dai Ng’äi Cauk — Android direct-install project (v1.7)
 
 **Status:** Android wrapper source and a pinned build pipeline, not a compiled or tested APK yet. The cloud computer available during preparation has a Java runtime but lacks the Java compiler, Gradle, Android SDK/platform and build tools, Android emulator/ADB, and release signing key. No signed APK was produced. The web PWA is a separate directly installable alternative on Android and iOS. Native Android APKs will not run on iPhone or iPad.
 
@@ -17,11 +17,11 @@
    sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
    ```
    Review and accept applicable SDK licenses. Set `ANDROID_HOME` to the installed SDK, and configure `JAVA_HOME` for JDK 17. Build tooling is pinned to AGP 8.7.3, Gradle 8.9 and AndroidX WebKit 1.12.1. Verify dependency advisories before release.
-2. From the release project directory, after the full v1.6 site has been reviewed and PWA patch applied, stage assets:
+2. From the release project directory, after the full v1.7 site has been reviewed and PWA patch applied, stage assets:
    ```sh
    python3 hymn-android/stage.py songbook/dist
    ```
-   If using the self-host source ZIP, point to its `dist` folder instead. Staging requires all 259 numbered lyric records and v1.6 catalog metadata, copies only digital app assets (no raw hymn photos and no private user backup/device data), preserves the validated import/export flow and generates native CSP hashes. Do **not** use `--allow-incomplete` for production.
+   If using the self-host source ZIP, point to its `dist` folder instead. Staging requires all 259 numbered lyric records and v1.7 catalog metadata, copies only digital app assets (no raw hymn photos and no private user backup/device data), preserves the validated import/export flow and generates native CSP hashes. Do **not** use `--allow-incomplete` for production.
 3. Open the `hymn-android` directory in Android Studio. Allow it to fetch the pinned Maven dependencies, or use CLI Gradle. If desired, generate the Gradle wrapper with a trusted Gradle 8.9 installation:
    ```sh
    cd hymn-android
@@ -43,7 +43,7 @@
    ./build-release.sh
    unset DAI_KEYSTORE_PASSWORD DAI_KEY_PASSWORD
    ```
-   The script verifies exact staged files and build tool versions, creates unsigned output only as an intermediate, aligns it, signs it, checks the signature and Android package permissions, and writes the final `output/dai-songbook-v1.6.apk` and a SHA-256 file **only after verification succeeds**. No app store or publishing service is contacted.
+   The script verifies exact staged files and build tool versions, creates unsigned output only as an intermediate, aligns it, signs it, checks the signature and Android package permissions, and writes the final `output/dai-songbook-v1.7.apk` and a SHA-256 file **only after verification succeeds**. No app store or publishing service is contacted.
 
 Official references: [Android Gradle plugin versions](https://developer.android.com/build/releases/about-agp), [AndroidX WebKit](https://developer.android.com/jetpack/androidx/releases/webkit), [WebViewAssetLoader](https://developer.android.com/reference/androidx/webkit/WebViewAssetLoader), [WebView JavaScript messaging](https://developer.android.com/develop/ui/views/layout/webapps/native-api-access-jsbridge), [app signing](https://developer.android.com/studio/publish/app-signing).
 

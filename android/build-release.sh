@@ -43,10 +43,10 @@ if grep -Eq 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|READ_EXTERNAL_S
   echo 'Unexpected network, storage, camera, microphone or location permission; refusing release.' >&2; exit 1
 fi
 "$buildtools/aapt2" dump badging "$tmpdir/signed.apk" | grep -E '^package: .*org\.dai\.songbook' 
-mv "$tmpdir/signed.apk" output/dai-songbook-v1.6.apk
+mv "$tmpdir/signed.apk" output/dai-songbook-v1.7.apk
 python3 - <<'PY'
 import hashlib,pathlib
-p=pathlib.Path('output/dai-songbook-v1.6.apk')
+p=pathlib.Path('output/dai-songbook-v1.7.apk')
 d=hashlib.sha256(p.read_bytes()).hexdigest()
 p.with_suffix('.apk.sha256').write_text(d+'  '+p.name+'\n')
 print('Signed APK and SHA-256:',p,d)

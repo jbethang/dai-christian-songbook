@@ -1,11 +1,11 @@
-# DAI Christian Ng’äi Cauk — v1.6
+# DAI Christian Ng’äi Cauk — v1.7 web update
 
 <div align="center">
 <img src="dist/icon-192.png" width="112" alt="DAI Christian Songbook icon" />
 
 ### Christian songbook for the Dai-speaking community
 
-**259 song lyrics · 108 supplied Sol-fa scores · Offline · Setlists · Bible and sermon notes**
+**259 song lyrics · 108 supplied Sol-fa scores · Offline · Setlists · Bible and sermon notes · Dai Smart Assistant**
 
 [![Download APK](https://img.shields.io/badge/ANDROID-DOWNLOAD_APK-218838?style=for-the-badge&logo=android)](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk)
 [![Web App](https://img.shields.io/badge/WEB-OPEN_APP-185abd?style=for-the-badge)](https://jbethang.github.io/dai-christian-songbook/)
@@ -16,7 +16,7 @@
 
 | Platform | Install |
 | --- | --- |
-| Android phone/tablet 8.0+ | [Download signed APK](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk) |
+| Android phone/tablet 8.0+ (native v1.6) | [Download signed APK](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk) |
 | iPhone/iPad | [Open in Safari](https://jbethang.github.io/dai-christian-songbook/) → Share → Add to Home Screen |
 | PC/Mac | [Open the web app](https://jbethang.github.io/dai-christian-songbook/) |
 | Self-host | [Download Cloudflare-ready ZIP](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6-cloudflare-upload.zip) |
@@ -24,9 +24,15 @@
 
 [All releases and release notes](https://github.com/jbethang/dai-christian-songbook/releases)
 
-The app is free to download. No account is required to use the public web app or signed Android APK. First web installation requires an online connection. Physical-device testing and proofreading of marked unclear symbols remain open; this is the v1.6 review release, not a guarantee that there are no errors.
+The app is free to download. No account is required to use the public web app or signed Android APK. First web installation requires an online connection. Physical-device testing and proofreading of marked unclear symbols remain open; the current web release is v1.7 and the signed native APK is v1.6, not a guarantee that there are no errors.
 
 **Android:** Open the downloaded APK and follow Android’s install prompts. Only install the APK from this official repository/release or the official web app. The APK includes the song catalog and works offline. iOS currently uses the installable web app; an App Store IPA is not supplied.
+
+## Dai Smart Assistant (web v1.7)
+
+Use the Smart Assistant button to search by Dai title, song number (including Burmese digits), a remembered lyric or a printed song group. It ranks local catalog matches, tolerates some spelling differences, and suggests a setlist that you can review and save. It is privacy-preserving local retrieval, not a generative AI chatbot: there is no external API, account, remote model or fabricated text. Notes and queries stay on the device.
+
+The signed Android v1.6 APK remains available for offline use. The v1.7 Android project is prepared but not signed or distributed; it must be signed with the original release key for an in-place update. Android users can use the current web installation for the v1.7 assistant.
 
 ## GitHub Pages
 

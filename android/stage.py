@@ -18,8 +18,8 @@ if not a.allow_incomplete:
     numbered={int(s['number']) for s in songs if str(s.get('number','')).isdigit() and s.get('lyrics')}
     if not set(range(1,260)).issubset(numbered):
         raise SystemExit('Final Android staging requires all 259 numbered lyric records. Use --allow-incomplete for a development fixture only.')
-    if str(catalog.get('version','')).lstrip('v')!='1.6':
-        raise SystemExit('Expected final v1.6 catalogue version.')
+    if str(catalog.get('version','')).lstrip('v')!='1.7':
+        raise SystemExit('Expected final v1.7 catalogue version.')
 source=(dist/'index.html').read_text(encoding='utf-8')
 if 'pwa-client.js' not in source:
     raise SystemExit('Apply the final PWA patch to dist first.')

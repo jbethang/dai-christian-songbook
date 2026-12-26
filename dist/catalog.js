@@ -1,5 +1,5 @@
 window.BOOK_CATALOG = {
-  "version": "1.6",
+  "version": "1.7",
   "songs": [
     {
       "id": "book-2",
