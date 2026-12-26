@@ -7,7 +7,7 @@
     status.textContent = '● Offline built in / အင်တာနက်မလိုဘဲ သုံးနိုင်သည်';
   }
   const hide = id => {const el=document.getElementById(id); if (el) el.hidden=true;};
-  hide('pwaInstall'); hide('pwaUpdate');
+  hide('pwaInstall'); hide('pwaUpdate'); hide('apkDownload'); hide('apkGuideDownload');
   const notice = message => {
     if (typeof toast === 'function') toast(message);
     else alert(message);

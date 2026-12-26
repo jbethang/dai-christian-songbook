@@ -62,17 +62,17 @@ head='''<!-- dai-pwa-head:start -->
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
 .pwa-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface);font-size:.83rem}
-.pwa-bar #pwaStatus{color:var(--muted);flex:1;min-width:160px}.pwa-bar #pwaStatus[data-state=ready]{color:var(--brand);font-weight:700}.pwa-actions{display:flex;gap:6px;flex-wrap:wrap}.pwa-actions .btn{font-size:.8rem;min-height:44px}.pwa-actions [hidden]{display:none!important}
+.pwa-bar #pwaStatus{color:var(--muted);flex:1;min-width:160px}.pwa-bar #pwaStatus[data-state=ready]{color:var(--brand);font-weight:700}.pwa-actions{display:flex;gap:6px;flex-wrap:wrap}.pwa-actions .btn{font-size:.8rem;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:normal}.pwa-actions [hidden]{display:none!important}
 .pwa-guide{font-size:.95rem}.pwa-guide ol{padding-inline-start:1.45rem}.pwa-guide li{margin:.5rem 0}.pwa-guide p{margin:.7rem 0;color:var(--muted)}.pwa-guide .pwa-notice{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--accent)}
 @media(max-width:480px){.pwa-bar{padding:8px 10px;gap:5px}.pwa-actions{width:100%}.pwa-actions .btn{flex:1}.pwa-bar #pwaStatus{font-size:.78rem}}
 </style>
 <!-- dai-pwa-head:end -->'''
 bar='''<!-- dai-pwa-status:start -->
-<section class="pwa-bar" aria-label="Offline and installation"><span id="pwaStatus" role="status" aria-live="polite">◌ Preparing offline / Offline ပြင်ဆင်နေသည်</span><div class="pwa-actions"><button id="pwaInstall" type="button" class="btn" hidden>↓ Install app / ထည့်သွင်းရန်</button><button id="pwaUpdate" type="button" class="btn primary" hidden>↻ Update / အဆင့်မြှင့်ရန်</button></div></section>
+<section class="pwa-bar" aria-label="Offline and installation"><span id="pwaStatus" role="status" aria-live="polite">◌ Preparing offline / Offline ပြင်ဆင်နေသည်</span><div class="pwa-actions"><button id="pwaInstall" type="button" class="btn" hidden>↓ Install web app / ထည့်သွင်းရန်</button><a id="apkDownload" class="btn primary" href="https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk" rel="noopener noreferrer">↓ Android APK v1.6 · GitHub Download</a><button id="pwaUpdate" type="button" class="btn primary" hidden>↻ Update / အဆင့်မြှင့်ရန်</button></div></section>
 <!-- dai-pwa-status:end -->'''
 tail='''<!-- dai-pwa-tail:start -->
 <dialog id="pwaInstructions" class="pwa-guide"><h2>Install on your device</h2>
-<h3>Android phone / tablet</h3><ol><li>Open this app in Chrome or Edge.</li><li>Tap the browser menu ⋮, then Install app or Add to Home screen.</li></ol>
+<h3>Android phone / tablet</h3><p><a class="btn primary" id="apkGuideDownload" href="https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk" rel="noopener noreferrer">↓ Download signed Android APK v1.6</a></p><p>Native APK v1.6 is the earlier signed release. For the latest features, install the current web app below. / နောက်ဆုံးလုပ်ဆောင်ချက်များအတွက် Web App ကို ထည့်သွင်းပါ။</p><ol><li>Open this app in Chrome or Edge.</li><li>Tap the browser menu ⋮, then Install app or Add to Home screen.</li></ol>
 <h3>iPhone / iPad</h3><ol><li>Open this app in Safari.</li><li>Tap Share, then Add to Home Screen, and confirm Add.</li></ol>
 <div class="pwa-notice"><strong>Offline / အင်တာနက်မရှိလျှင်</strong><p>Open the installed app while online once, then wait for “Offline saved”. You can then read the saved songs without a connection. Browser storage may be cleared by the device; export personal data regularly. / ပထမအကြိမ် အင်တာနက်ဖြင့် ဖွင့်ပြီး Offline အသင့် ဖြစ်သည်အထိ စောင့်ပါ။ ကိုယ်ပိုင်အချက်အလက်များကို Backup ထုတ်ထားပါ။</p></div>
 <div class="actions"><button id="pwaClose" type="button" class="btn primary">Close / ပိတ်ရန်</button></div></dialog>
