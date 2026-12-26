@@ -1,9 +1,9 @@
 'use strict';
 // Cache only the signed-off static release files. Never cache arbitrary URLs, private notes, or feedback requests.
-const RELEASE = "f68de5634bbae2a4e8cf";
+const RELEASE = "730588c3e6d996059c75";
 const FILES = {
-  "appearance.css": "9b6d67cc05781d40597f0c7a76be68a70f9bfba73ed3086bb60a77b4c96566c2",
-  "apple-touch-icon.png": "801a1c857b02d1e067a40c1aacd9eddd531c8a99e592556bafc68e6a4baa17fe",
+  "appearance.css": "c04b874af52a1c855c95a9e2c550f2a096b7bfcabef5dee6ebdc03f24d0e6a6e",
+  "apple-touch-icon.png": "087a3962cd627057d8ea46d7461cd68b3f58b174b9e37c0f1576a78112fdd733",
   "catalog.js": "b9612f565307c11f1e351dcf8c76464f9d37709da5287a911eadad789ed15051",
   "fonts/NotoSans-Bold.woff": "366ca415e5c174e5aeef3795dced409231e8e34165ecb242d352513305a5e8be",
   "fonts/NotoSans-Regular.woff": "811e6edab2afc96ef2609a14bc450554b0b5014f405ac74f0c451381533f86b9",
@@ -11,11 +11,11 @@ const FILES = {
   "fonts/NotoSansMyanmar-Regular.woff": "66225e3c928b53bffb191a9b25801754a332e1dded94c5ead1d68441e9b6b0b1",
   "fonts/NotoSerif-Bold.woff": "80ece946c01f1695efd07be8d760f30c7104d75c1cfe4b467c32512c0d2c3548",
   "fonts/NotoSerif-Regular.woff": "452879bae0da4303d69c4f816cbc3b7e1587462a29e46d4bf456c213822d97ec",
-  "icon-192.png": "8f1de118d20c01101882c08af0a7057ec222bae43e8e344470c74b9d0f64afc4",
-  "icon-512.png": "c577fdb30a98bb4e726a898cbe5d884bde3f27644ba3e6a5106dadb26e293892",
-  "icon-maskable-512.png": "6969085155a6b1986b092dfcccc1d27b38d2d5c7bf269364ad9c9fc1b220cae7",
-  "icon.svg": "d3a9a992fbfa6d5c95459b572c3c9bfb219287b714b19a25ae8eb3188b7672a6",
-  "index.html": "70177cb32f383d552ded4426c8c855a2e20a65de2daba3f85061f497e1f6b894",
+  "icon-192.png": "2492f1bd28f16af01cbe5dca1cd53061bddf2f2fbd978be8d2c8247f0f688499",
+  "icon-512.png": "3e978a9a3d29b1b89910746a3931f4c7871a3bc056bd504bcafb3be276732d83",
+  "icon-maskable-512.png": "480be0057774c3c2ebe8394238e33317da2b3cea38758fa54b07350c06d06e51",
+  "icon.svg": "c79b289b73096e8a7c9107deb02eeeba1e39629a5a8e8fc69e06f24bfee041c1",
+  "index.html": "74fdb52bc42cbeaac6251c9ab53c2e7b98906574c21249a8d1f0fca322069060",
   "manifest.json": "b428d74464ec5bbafe40a3f4a4c3f84c9c6820e2d856b30257e668365c17104b",
   "pwa-client.js": "2fb61ec53a61f9abc4aaf858e0785da87f144588ba2dc4fe4ff37ee24229b4e1",
   "smart-assistant.js": "8355b90ed4fdd5df8cdea8197c66227b56e457459cc5f6ff8006e9686b8bc66a",

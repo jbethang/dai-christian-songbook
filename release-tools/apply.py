@@ -15,19 +15,35 @@ assert (dist/'index.html').is_file() and (dist/'catalog.js').is_file(), 'Expecte
 # Maskable icon maintains all critical content within a central safe circle.
 def icon(path,size,maskable=False):
     n=768
-    im=Image.new('RGB',(n,n),'#235a46')
+    im=Image.new('RGB',(n,n),'#173e42')
     d=ImageDraw.Draw(im)
+    for y in range(n):
+        q=y/(n-1)
+        d.line((0,y,n,y),fill=(round(19+17*q),round(53+52*q),round(62+22*q)))
     center=n//2
-    scale=.72 if maskable else .84
+    scale=.76 if maskable else .92
     def pt(x,y):return (round(center+(x-96)*n/192*scale),round(center+(y-96)*n/192*scale))
     def stroke(points,color,w):
         coords=[pt(*p) for p in points]; width=round(w*n/192*scale)
         d.line(coords,fill=color,width=width,joint='curve')
         rad=width//2
         for xx,yy in (coords[0],coords[-1]):d.ellipse((xx-rad,yy-rad,xx+rad,yy+rad),fill=color)
-    stroke([(96,25),(96,94)],'#f2dba8',12)
-    stroke([(65,53),(127,53)],'#f2dba8',12)
-    stroke([(96,125),(80,114),(60,107),(46,108),(33,112),(33,150),(51,144),(72,145),(96,157),(120,145),(141,144),(159,150),(159,112),(146,108),(132,107),(112,114),(96,125),(96,157)],'#ffffff',8)
+    # Gold cross floating above cream open hymnal; green/gold music note on the page.
+    stroke([(96,25),(96,83)],'#f4d083',9)
+    stroke([(73,46),(119,46)],'#f4d083',9)
+    left=[(34,92),(53,88),(72,90),(96,103),(96,150),(72,139),(53,137),(34,141)]
+    right=[(96,103),(119,90),(139,88),(158,92),(158,141),(139,137),(119,139),(96,150)]
+    d.polygon([pt(*x) for x in left],fill='#fff6e0')
+    d.polygon([pt(*x) for x in right],fill='#e9f3e6')
+    stroke([(96,103),(96,150)],'#d2b16b',3)
+    stroke([(44,152),(60,147),(78,149),(96,158),(114,149),(132,147),(148,152)],'#f4d083',4)
+    stroke([(126,119),(126,103),(140,100),(140,115)],'#206553',4)
+    for x,y in [(121,120),(135,116)]:
+        a,b=pt(x-5,y-4);c,e=pt(x+5,y+4);d.ellipse((a,b,c,e),fill='#206553')
+    if not maskable:
+        # Rounded tile with transparent corners is appropriate for regular icon and header.
+        mask=Image.new('L',(n,n),0); ImageDraw.Draw(mask).rounded_rectangle((0,0,n-1,n-1),radius=round(n*.20),fill=255)
+        im.putalpha(mask)
     im.resize((size,size),Image.Resampling.LANCZOS).save(path,optimize=True)
 
 for name,size,maskable in [('icon-192.png',192,False),('icon-512.png',512,False),('icon-maskable-512.png',512,True),('apple-touch-icon.png',180,False)]:
@@ -68,11 +84,11 @@ head='''<!-- dai-pwa-head:start -->
 </style>
 <!-- dai-pwa-head:end -->'''
 bar='''<!-- dai-pwa-status:start -->
-<section class="pwa-bar" aria-label="Offline and installation"><span id="pwaStatus" role="status" aria-live="polite">◌ Preparing offline / Offline ပြင်ဆင်နေသည်</span><div class="pwa-actions"><button id="pwaInstall" type="button" class="btn" hidden>↓ Install web app / ထည့်သွင်းရန်</button><a id="apkDownload" class="btn primary" href="https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk" rel="noopener noreferrer">↓ Android APK v1.6 · GitHub Download</a><button id="pwaUpdate" type="button" class="btn primary" hidden>↻ Update / အဆင့်မြှင့်ရန်</button></div></section>
+<section class="pwa-bar" aria-label="Offline and installation"><span id="pwaStatus" role="status" aria-live="polite">◌ Preparing offline / Offline ပြင်ဆင်နေသည်</span><div class="pwa-actions"><button id="pwaInstall" type="button" class="btn ui-icon" data-icon="download" hidden>Install web app / ထည့်သွင်းရန်</button><a id="apkDownload" class="btn primary ui-icon" data-icon="download" href="https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk" rel="noopener noreferrer">Android APK v1.6 · GitHub Download</a><button id="pwaUpdate" type="button" class="btn primary ui-icon" data-icon="refresh" hidden>Update / အဆင့်မြှင့်ရန်</button></div></section>
 <!-- dai-pwa-status:end -->'''
 tail='''<!-- dai-pwa-tail:start -->
 <dialog id="pwaInstructions" class="pwa-guide"><h2>Install on your device</h2>
-<h3>Android phone / tablet</h3><p><a class="btn primary" id="apkGuideDownload" href="https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk" rel="noopener noreferrer">↓ Download signed Android APK v1.6</a></p><p>Native APK v1.6 is the earlier signed release. For the latest features, install the current web app below. / နောက်ဆုံးလုပ်ဆောင်ချက်များအတွက် Web App ကို ထည့်သွင်းပါ။</p><ol><li>Open this app in Chrome or Edge.</li><li>Tap the browser menu ⋮, then Install app or Add to Home screen.</li></ol>
+<h3>Android phone / tablet</h3><p><a class="btn primary ui-icon" data-icon="download" id="apkGuideDownload" href="https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk" rel="noopener noreferrer">Download signed Android APK v1.6</a></p><p>Native APK v1.6 is the earlier signed release. For the latest features, install the current web app below. / နောက်ဆုံးလုပ်ဆောင်ချက်များအတွက် Web App ကို ထည့်သွင်းပါ။</p><ol><li>Open this app in Chrome or Edge.</li><li>Tap the browser menu ⋮, then Install app or Add to Home screen.</li></ol>
 <h3>iPhone / iPad</h3><ol><li>Open this app in Safari.</li><li>Tap Share, then Add to Home Screen, and confirm Add.</li></ol>
 <div class="pwa-notice"><strong>Offline / အင်တာနက်မရှိလျှင်</strong><p>Open the installed app while online once, then wait for “Offline saved”. You can then read the saved songs without a connection. Browser storage may be cleared by the device; export personal data regularly. / ပထမအကြိမ် အင်တာနက်ဖြင့် ဖွင့်ပြီး Offline အသင့် ဖြစ်သည်အထိ စောင့်ပါ။ ကိုယ်ပိုင်အချက်အလက်များကို Backup ထုတ်ထားပါ။</p></div>
 <div class="actions"><button id="pwaClose" type="button" class="btn primary">Close / ပိတ်ရန်</button></div></dialog>
