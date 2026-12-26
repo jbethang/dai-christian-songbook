@@ -1,4 +1,4 @@
-# DAI Christian Ng’äi Cauk — v1.13.3 web update
+# DAI Christian Ng’äi Cauk — v1.13.4 web update
 
 <div align="center">
 <img src="dist/icon-192.png" width="112" alt="DAI Christian Songbook icon" />
@@ -7,7 +7,7 @@
 
 **259 song lyrics · 108 supplied Sol-fa scores · Offline · Setlists · Bible and sermon notes · Song Finder**
 
-[![Download APK](https://img.shields.io/badge/ANDROID-DOWNLOAD_APK-218838?style=for-the-badge&logo=android)](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.13.2/dai-songbook-v1.13.2-android.apk)
+[![Download APK](https://img.shields.io/badge/ANDROID-DOWNLOAD_APK-218838?style=for-the-badge&logo=android)](https://github.com/jbethang/dai-christian-songbook/raw/refs/heads/gh-pages/downloads/dai-songbook-v1.13.4-android.apk)
 [![Web App](https://img.shields.io/badge/WEB-OPEN_APP-185abd?style=for-the-badge)](https://jbethang.github.io/dai-christian-songbook/)
 
 </div>
@@ -16,17 +16,19 @@
 
 | Platform | Install |
 | --- | --- |
-| Android phone/tablet 8.0+ (Worship v1.13.2) | [Download signed APK](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.13.2/dai-songbook-v1.13.2-android.apk) |
+| Android phone/tablet 8.0+ (Church v1.13.4) | [Download signed APK](https://github.com/jbethang/dai-christian-songbook/raw/refs/heads/gh-pages/downloads/dai-songbook-v1.13.4-android.apk) |
 | iPhone/iPad | [Open in Safari](https://jbethang.github.io/dai-christian-songbook/) → Share → Add to Home Screen |
 | PC/Mac | [Open the web app](https://jbethang.github.io/dai-christian-songbook/) |
-| Self-host | [Download Cloudflare-ready ZIP](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.13.2/dai-songbook-v1.13.2-web-upload.zip) |
-| Integrity | [APK SHA-256](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.13.2/dai-songbook-v1.13.2-android.apk.sha256) |
+| Self-host | [Download v1.13.2 Cloudflare-ready ZIP](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.13.2/dai-songbook-v1.13.2-web-upload.zip) |
+| Integrity | [APK SHA-256](https://github.com/jbethang/dai-christian-songbook/raw/refs/heads/gh-pages/downloads/dai-songbook-v1.13.4-android.apk.sha256) |
 
 [All releases and release notes](https://github.com/jbethang/dai-christian-songbook/releases)
 
-Web v1.13.2 adds ten selectable themes, 21 uniquely color-coded song categories, and preserves locally stored preferences, hides ambiguous score drafts from normal reading while retaining source data, and includes the Burmese rendering of Psalm 100:2 next to the cross, and includes a 15-color soft, Christian-inspired vector icon palette, a cross-and-hymnal app logo, and a clearer toggleable full-width reading mode. Presentation replaces the visible Plan Worship shortcut without deleting saved setlists. Choose existing song lyrics for projector slides or download a PowerPoint (.pptx) or UTF-8 text (.txt) locally. Twelve locally bundled Christian projector backgrounds (six original vector artworks and six licensed historical artworks/photographs; see [credits](release-tools/projection-art/SOURCES.md))—including cross, dove, Jesus illustration, mountains/lake, chapel windows and fellowship—can also be embedded into PowerPoint. The app is free to download. No account is required to use the public web app or signed Android APK. First web installation requires an online connection. Physical-device testing and proofreading of marked unclear symbols remain open; the current web release is v1.13.2 and the signed native APK is v1.6, not a guarantee that there are no errors.
+Web v1.13.2 adds ten selectable themes, 21 uniquely color-coded song categories, and preserves locally stored preferences, hides ambiguous score drafts from normal reading while retaining source data, and includes the Burmese rendering of Psalm 100:2 next to the cross, and includes a 15-color soft, Christian-inspired vector icon palette, a cross-and-hymnal app logo, and a clearer toggleable full-width reading mode. Presentation replaces the visible Plan Worship shortcut without deleting saved setlists. Choose existing song lyrics for projector slides or download a PowerPoint (.pptx) or UTF-8 text (.txt) locally. Twelve locally bundled Christian projector backgrounds (six original vector artworks and six licensed historical artworks/photographs; see [credits](release-tools/projection-art/SOURCES.md))—including cross, dove, Jesus illustration, mountains/lake, chapel windows and fellowship—can also be embedded into PowerPoint. The app is free to download. No account is required to use the public web app or signed Android APK. First web installation requires an online connection. Physical-device testing and proofreading of marked unclear symbols remain open; the current web and Church Android release is v1.13.4. Physical-device compatibility is not guaranteed.
 
 **Android:** Open the downloaded APK and follow Android’s install prompts. Only install the APK from this official repository/release or the official web app. The APK includes the song catalog and works offline. iOS currently uses the installable web app; an App Store IPA is not supplied.
+
+The v1.13.4 web update adds restrained interface motion with reduced-motion support; reading and presentation text remain still.
 
 ## Appearance (web v1.8)
 
@@ -36,7 +38,7 @@ Four refined themes, locally installed Noto reading fonts with serif/sans/device
 
 Use the Song Finder button to search by Dai title, song number (including Burmese digits), a remembered lyric or a printed song group. It ranks local catalog matches, tolerates some spelling differences, and suggests a setlist that you can review and save. Search uses the locally bundled song catalog; there is no external API or account. Notes and queries stay on the device.
 
-The original signed Android v1.6 APK remains available in the v1.6 release. The v1.13.2 Android Worship edition uses a separate application ID so it can coexist with v1.6. The native release is built and signed separately; check the latest release assets. Android users can use the current web installation for the latest assistant.
+The original signed Android v1.6 APK remains available in the v1.6 release. The v1.13.2 Android Worship edition uses a separate application ID so it can coexist with v1.6. The native release is built and signed separately; the Church v1.13.4 APK uses a separate application ID for coexistence. Export your backup in the old app and import it in Church. The older releases remain available.
 
 ## GitHub Pages
 

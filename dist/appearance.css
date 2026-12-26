@@ -313,3 +313,22 @@ button.ui-icon.primary::before,a.ui-icon.primary::before{background:currentColor
 .projection-stage{background:linear-gradient(90deg,#071b241f,#071b2433 25%,#071b2433 75%,#071b241f)}
 #projectionLyrics{text-shadow:0 2px 9px #061c29;line-height:1.48}
 .projection-head strong{text-shadow:0 2px 5px #061c29}
+
+/* Gentle motion */
+@keyframes songbook-arrive { from { opacity: .72; transform: translateY(5px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro, .hero-with-verse aside { animation: songbook-arrive .28s ease-out both }
+  .group-card, .entry, .template-card, .worship-tools .btn, .top .btn {
+    transition: transform .16s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease;
+  }
+  .group-card:active, .entry:active, .template-card:active, .worship-tools .btn:active, .top .btn:active { transform: scale(.985) }
+  @media (hover:hover) and (pointer:fine) {
+    .group-card:hover, .template-card:hover, .worship-tools .btn:hover { transform: translateY(-2px) }
+  }
+  dialog[open]:not(#projectionDialog) { animation: songbook-arrive .18s ease-out both }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro, .hero-with-verse aside, .group-card, .entry, .template-card, .worship-tools .btn, .top .btn, dialog {
+    animation: none !important; transition: none !important; transform: none !important;
+  }
+}

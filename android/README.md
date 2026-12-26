@@ -64,3 +64,6 @@ Do not call it bug-free, security-audited or signed until the corresponding buil
 ## v1.13.1 Worship Android edition
 
 The new application ID is `org.dai.songbook.worship`, intentionally separate from the older `org.dai.songbook` APK. This allows both apps to coexist without an incompatible signature replacement. Export JSON in the old app and import it in the Worship edition if you want to transfer local edits, setlists, favorites or notes. Preserve the new release signing key privately outside the public repository. Native file downloads use Android's system document picker; no storage or internet permission is requested.
+
+## v1.13.4 Church edition
+Package ID: `org.dai.songbook.church`. This signed APK coexists with both earlier packages; it does not replace them. Import the JSON backup from the previous installation to carry forward personal data. The release bundles the v1.13.4 interface and reuses the verified v1.13.2 compiled native code (DEX unchanged). Future Church updates must retain this app ID and private release signing key.
