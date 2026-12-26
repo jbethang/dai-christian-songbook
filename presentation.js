@@ -29,7 +29,7 @@ function slides(songs){
  if(!out.length)throw Error('No lyrics available.');if(out.length>500)throw Error('Choose fewer songs (500 slide maximum).');
  return out;
 }
-function makePptx(items,template=root.DaiPptxTemplate,theme="cross"){
+function makePptx(items,template=root.DaiPptxTemplate,theme="cross-photo"){
  if(!template)throw Error('Presentation template not loaded.');
  if(!items.length||items.length>500)throw Error('Invalid slide count.');
  const parts={...template},art=root.DaiProjectionThemes?.[theme],bgRel='rIdWorshipBackground';if(art)parts['ppt/media/worship-background.png']=Uint8Array.from(atob(art.png),c=>c.charCodeAt(0));const relType='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
@@ -40,7 +40,7 @@ function makePptx(items,template=root.DaiPptxTemplate,theme="cross"){
   const lyricParagraph=rootSlide.match(/<a:p>(?:(?!<a:p>).)*?<a:t>LYRICS<\/a:t>.*?<\/a:p>/s)?.[0];
   if(!lyricParagraph)throw Error('Missing template paragraph.');
   const lyricXml=item.lines.map(line=>lyricParagraph.replace('<a:t>LYRICS</a:t>','<a:t xml:space="preserve">'+xml(line)+'</a:t>')).join('');
-  parts['ppt/slides/slide'+num+'.xml']=rootSlide.replace(lyricParagraph,()=>lyricXml).replace('<a:t>TITLE</a:t>',()=>'<a:t>'+xml(item.title)+'</a:t>').replace('<a:t>FOOTER</a:t>',()=>'<a:t>DAI CHRISTIAN NG’ÄI CAUK   ·   '+num+' / '+items.length+'</a:t>').replace('name="Slide 1"','name="Slide '+num+'"');
+  parts['ppt/slides/slide'+num+'.xml']=rootSlide.replace(lyricParagraph,()=>lyricXml).replace('<a:t>TITLE</a:t>',()=>'<a:t>'+xml(item.title)+'</a:t>').replace('<a:t>FOOTER</a:t>',()=>'<a:t>DAI CHRISTIAN NG’ÄI CAUK   ·   '+num+' / '+items.length+(art?.credit?' · '+xml(art.credit)+' ('+xml(art.license)+')':'')+'</a:t>').replace('name="Slide 1"','name="Slide '+num+'"');
   parts['ppt/slides/_rels/slide'+num+'.xml.rels']=slideRel.replace('notesSlide1.xml','notesSlide'+num+'.xml');
   if(art){parts['ppt/slides/slide'+num+'.xml']=parts['ppt/slides/slide'+num+'.xml'].replace(/<p:bg>.*?<\/p:bg>/s,'<p:bg><p:bgPr><a:blipFill><a:blip r:embed="'+bgRel+'"/><a:stretch><a:fillRect/></a:stretch></a:blipFill><a:effectLst/></p:bgPr></p:bg>');parts['ppt/slides/_rels/slide'+num+'.xml.rels']=parts['ppt/slides/_rels/slide'+num+'.xml.rels'].replace('</Relationships>','<Relationship Id="'+bgRel+'" Type="'+relType+'image" Target="../media/worship-background.png"/></Relationships>');}
   parts['ppt/notesSlides/notesSlide'+num+'.xml']=notes;
