@@ -1,0 +1,36 @@
+name: Android build (unsigned CI)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install SDK and prepare bundled offline assets
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          python -m pip install Pillow
+          python android/stage.py dist
+          python android/test-staged.py
+      - name: Compile release (unsigned; signing performed separately)
+        working-directory: android
+        run: gradle --no-daemon :app:assembleRelease
+      - name: Upload unsigned build for maintainer signing
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-unsigned-maintainer-build
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          retention-days: 1
+          if-no-files-found: error

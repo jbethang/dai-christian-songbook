@@ -6,11 +6,11 @@ android {
     compileSdk 35
     buildToolsVersion '35.0.0'
     defaultConfig {
-        applicationId 'org.dai.songbook'
+        applicationId 'org.dai.songbook.worship'
         minSdk 26
         targetSdk 35
-        versionCode 11300
-        versionName '1.13'
+        versionCode 11301
+        versionName '1.13.1'
     }
     buildTypes {
         release {

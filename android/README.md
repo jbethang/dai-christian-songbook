@@ -59,3 +59,8 @@ Native compilation and live Android testing must happen on the build machine:
 Direct installation: deliver the verified APK and its hash privately to the owner; Android may request permission for the chosen installer app to install from unknown sources. Enable this only for the intended installer and disable it afterward. Do not bypass Play Protect or ignore warnings about unknown signing identity.
 
 Do not call it bug-free, security-audited or signed until the corresponding build and verification actually pass.
+
+
+## v1.13.1 Worship Android edition
+
+The new application ID is `org.dai.songbook.worship`, intentionally separate from the older `org.dai.songbook` APK. This allows both apps to coexist without an incompatible signature replacement. Export JSON in the old app and import it in the Worship edition if you want to transfer local edits, setlists, favorites or notes. Preserve the new release signing key privately outside the public repository. Native file downloads use Android's system document picker; no storage or internet permission is requested.

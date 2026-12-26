@@ -25,6 +25,7 @@
       const response = JSON.parse(event.data);
       if (response.type === 'cancelled') return;
       if (response.type === 'error') {notice(String(response.data).slice(0,200)); return;}
+      if (response.type === 'downloaded') {notice('Song file saved.'); return;}
       if (response.type === 'exported') {notice('Backup saved. Keep it somewhere safe.'); return;}
       if (response.type !== 'import' || typeof response.data !== 'string') return;
       // Use the same existing validated browser import handler.

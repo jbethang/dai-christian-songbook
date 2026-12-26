@@ -42,6 +42,7 @@ public final class MainActivity extends Activity {
     private static final String HOME = ORIGIN + PREFIX + "index.html";
     private static final int IMPORT_REQUEST = 41;
     private static final int EXPORT_REQUEST = 42;
+    private static final int DOWNLOAD_REQUEST = 43;
     private static final int LIMIT = 12 * 1024 * 1024;
     private WebView web;
     private JavaScriptReplyProxy pendingReply;
@@ -198,15 +199,34 @@ public final class MainActivity extends Activity {
                 intent.putExtra(Intent.EXTRA_TITLE, "recovery".equals(request.optString("kind"))
                     ? "dai-songbook-recovery.json" : "dai-christian-ngai-cauk-backup.json");
                 startActivityForResult(intent, EXPORT_REQUEST);
+            } else if ("download".equals(action)) {
+                String kind = request.getString("kind");
+                String filename = request.getString("filename");
+                String payload = request.getString("data");
+                boolean pptx = "pptx".equals(kind);
+                if (!(pptx || "txt".equals(kind)) ||
+                    !filename.matches("dai-song-[A-Za-z0-9_-]{1,40}\\.(pptx|txt)") ||
+                    !filename.endsWith(pptx ? ".pptx" : ".txt")) throw new IllegalArgumentException();
+                byte[] bytes = pptx ? android.util.Base64.decode(payload, android.util.Base64.NO_WRAP)
+                    : payload.getBytes(StandardCharsets.UTF_8);
+                if (bytes.length == 0 || bytes.length > LIMIT) throw new IllegalArgumentException();
+                if (pptx && (bytes.length < 4 || bytes[0] != 0x50 || bytes[1] != 0x4b ||
+                    bytes[2] != 3 || bytes[3] != 4)) throw new IllegalArgumentException();
+                pendingReply = reply; pendingExport = bytes;
+                Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType(pptx ? "application/vnd.openxmlformats-officedocument.presentationml.presentation" : "text/plain");
+                intent.putExtra(Intent.EXTRA_TITLE, filename);
+                startActivityForResult(intent, DOWNLOAD_REQUEST);
             } else { respond(reply, "error", "Unsupported action."); }
         } catch (Exception e) {
             pendingReply = null; pendingExport = null;
-            respond(reply, "error", "Could not open a backup file. Check file format and size.");
+            respond(reply, "error", "Could not open or save a file. Check file format and size.");
         }
     }
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
-        if ((request != IMPORT_REQUEST && request != EXPORT_REQUEST) || pendingReply == null) return;
+        if ((request != IMPORT_REQUEST && request != EXPORT_REQUEST && request != DOWNLOAD_REQUEST) || pendingReply == null) return;
         JavaScriptReplyProxy reply = pendingReply;
         byte[] export = pendingExport;
         pendingReply = null; pendingExport = null;
@@ -228,10 +248,10 @@ public final class MainActivity extends Activity {
                         if (out == null) throw new IllegalStateException();
                         out.write(export); out.flush();
                     }
-                    runOnUiThread(() -> respond(reply, "exported", ""));
+                    runOnUiThread(() -> respond(reply, request == DOWNLOAD_REQUEST ? "downloaded" : "exported", ""));
                 }
             } catch (Exception e) {
-                runOnUiThread(() -> respond(reply, "error", "Backup read/write failed or exceeds 12 MB."));
+                runOnUiThread(() -> respond(reply, "error", "File read/write failed or exceeds 12 MB."));
             }
         });
     }
