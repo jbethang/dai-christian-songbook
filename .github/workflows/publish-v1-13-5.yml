@@ -1,0 +1,34 @@
+name: Publish signed Songbook v1.13.5
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v1-13-5.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 249e606af0a0896a76a35a0c453d06601a0fd045
+          persist-credentials: false
+      - name: Verify and publish already signed release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.13.5 >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to overwrite it.'
+            exit 0
+          fi
+          mkdir -p /tmp/songbook-release
+          cd /tmp/songbook-release
+          curl --fail --location --silent --show-error 'https://raw.githubusercontent.com/jbethang/dai-christian-songbook/98885744a14e65e30bc100a88bfc6879ba1489ba/downloads/dai-songbook-v1.13.5-android.apk' -o dai-songbook-v1.13.5-android.apk
+          printf '%s\n' '8aa46262377f85700bfc57979ad2c1a4ff572ab4fe7288b9d7678c33dd4f8528  dai-songbook-v1.13.5-android.apk' > dai-songbook-v1.13.5-android.apk.sha256
+          sha256sum -c dai-songbook-v1.13.5-android.apk.sha256
+          cd "$GITHUB_WORKSPACE/dist"
+          zip -qr /tmp/songbook-release/dai-songbook-v1.13.5-web-upload.zip .
+          cd "$GITHUB_WORKSPACE"
+          gh release create v1.13.5 --target 249e606af0a0896a76a35a0c453d06601a0fd045 --title 'Dai Christian Songbook v1.13.5' --notes 'Visible motion and Settings animation preview. The Church Android APK updates v1.13.4 Church in-place; older Songbook/Worship packages coexist. Original supplied song catalog unchanged. Android 8+; physical devices not yet tested. iOS/iPad and desktop use the web app.' /tmp/songbook-release/dai-songbook-v1.13.5-android.apk /tmp/songbook-release/dai-songbook-v1.13.5-android.apk.sha256 /tmp/songbook-release/dai-songbook-v1.13.5-web-upload.zip
