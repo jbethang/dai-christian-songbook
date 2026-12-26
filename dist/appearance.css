@@ -48,3 +48,5 @@ body{font-family:var(--ui-font);background:var(--bg);line-height:1.7}
  .reader{padding:20px 16px}.reader h2{font-size:1.4rem}.entry{min-height:64px}.settings-section select{font-size:16px}
 }
 @media(max-width:370px){.top .logo{width:30px;height:30px;flex-shrink:0}.top .logo svg{width:24px;height:24px}.top .title{font-size:.71rem}.top #theme{font-size:.68rem}.settings-button{font-size:.72rem}.toolbar{grid-template-columns:1fr}.toolbar #add{max-width:none;justify-self:end}}
+#browseGroups{white-space:normal;max-width:56%;overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:480px){.group-bar{align-items:stretch;flex-direction:column}.group-bar #browseGroups{width:100%;max-width:none;min-height:44px}}
