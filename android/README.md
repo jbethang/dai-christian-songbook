@@ -1,4 +1,4 @@
-# Dai Ng’äi Cauk — Android direct-install project (v1.7)
+# Dai Ng’äi Cauk — Android direct-install project (v1.8)
 
 **Status:** Android wrapper source and a pinned build pipeline, not a compiled or tested APK yet. The cloud computer available during preparation has a Java runtime but lacks the Java compiler, Gradle, Android SDK/platform and build tools, Android emulator/ADB, and release signing key. No signed APK was produced. The web PWA is a separate directly installable alternative on Android and iOS. Native Android APKs will not run on iPhone or iPad.
 
@@ -17,7 +17,7 @@
    sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
    ```
    Review and accept applicable SDK licenses. Set `ANDROID_HOME` to the installed SDK, and configure `JAVA_HOME` for JDK 17. Build tooling is pinned to AGP 8.7.3, Gradle 8.9 and AndroidX WebKit 1.12.1. Verify dependency advisories before release.
-2. From the release project directory, after the full v1.7 site has been reviewed and PWA patch applied, stage assets:
+2. From the release project directory, after the full v1.8 site has been reviewed and PWA patch applied, stage assets:
    ```sh
    python3 hymn-android/stage.py songbook/dist
    ```

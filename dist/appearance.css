@@ -1,0 +1,50 @@
+/* Locally bundled, OFL-licensed fonts. No external requests. */
+@font-face{font-family:DaiSans;src:url("fonts/NotoSans-Regular.woff") format("woff");font-weight:400 500;font-display:swap}
+@font-face{font-family:DaiSans;src:url("fonts/NotoSans-Bold.woff") format("woff");font-weight:600 900;font-display:swap}
+@font-face{font-family:DaiSerif;src:url("fonts/NotoSerif-Regular.woff") format("woff");font-weight:400 500;font-display:swap}
+@font-face{font-family:DaiSerif;src:url("fonts/NotoSerif-Bold.woff") format("woff");font-weight:600 900;font-display:swap}
+@font-face{font-family:DaiMyanmar;src:url("fonts/NotoSansMyanmar-Regular.woff") format("woff");font-weight:400 500;font-display:swap}
+@font-face{font-family:DaiMyanmar;src:url("fonts/NotoSansMyanmar-Bold.woff") format("woff");font-weight:600 900;font-display:swap}
+:root{--ui-font:DaiSans,DaiMyanmar,system-ui,sans-serif;--reading-font:DaiSerif,DaiMyanmar,Georgia,serif;--gold:#b38a40;--bg:#f8f6ee;--surface:#fffefa;--text:#1d332d;--muted:#50645c;--line:#d9e3d9;--brand:#19604e;--accent:#e5f2e9;--hero-a:#123e3b;--hero-b:#26735c;--hero-gold:#ffe0a2;--shadow:0 8px 28px #173b2610}
+:root[data-template=chapel]{--bg:#f0f4fb;--surface:#fcfdff;--text:#1d2c47;--muted:#50647e;--line:#d9e2ef;--brand:#31578e;--accent:#e8effb;--hero-a:#1b3053;--hero-b:#385f91;--hero-gold:#ffe3a5}
+:root[data-template=morning]{--bg:#fff6ee;--surface:#fffdf8;--text:#46291f;--muted:#78594b;--line:#ecdacf;--brand:#954329;--accent:#fce9dc;--hero-a:#753720;--hero-b:#a75d37;--hero-gold:#ffe3ad}
+:root[data-template=hymnal]{--bg:#f7f3fb;--surface:#fefcff;--text:#382341;--muted:#6c5877;--line:#e4d9ed;--brand:#68418c;--accent:#f0e7f8;--hero-a:#38234f;--hero-b:#70498d;--hero-gold:#ffe1a5}
+:root[data-theme=dark][data-template=fellowship]{--bg:#101d1a;--surface:#1c2b25;--text:#eef6ed;--muted:#b0c3b7;--line:#3a5146;--brand:#9ce5c3;--accent:#293f34;--hero-a:#123b35;--hero-b:#245b48;--hero-gold:#ffe0a2}
+:root[data-theme=dark]{--shadow:0 8px 28px #0003;--gold:#e9bd70}
+:root[data-reading-font=sans]{--reading-font:DaiSans,DaiMyanmar,system-ui,sans-serif}
+:root[data-reading-font=system]{--reading-font:system-ui,DaiMyanmar,sans-serif}
+body{font-family:var(--ui-font);background:var(--bg);line-height:1.7}
+.top{gap:10px;padding-block:12px;flex-wrap:nowrap}.top .title{font-weight:800;letter-spacing:.035em;overflow-wrap:anywhere}
+.settings-button{display:flex;gap:6px;align-items:center;background:var(--accent);border:1.5px solid var(--brand);color:var(--brand);min-width:44px;min-height:48px}
+.settings-button span{display:inline!important;font-weight:750}.settings-button svg{flex-shrink:0}
+.btn{border-radius:12px;min-height:46px}.primary{box-shadow:0 4px 10px #0002}
+.hero{min-height:160px;padding:28px 25px;border:1px solid #e3c27b55;border-radius:24px;box-shadow:0 14px 30px #122c2522;background:radial-gradient(ellipse at 100% 0%,#fbd68e22,transparent 55%),linear-gradient(120deg,var(--hero-a),var(--hero-b))}
+.hero h1{font-family:DaiSerif,DaiMyanmar,Georgia,serif;font-weight:700;letter-spacing:.055em;font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.25}
+.hero p{line-height:1.8}.hero .badge{color:#fff5dc;border-color:#ffdc9a70}
+.toolbar{margin:18px 0 12px;align-items:stretch;gap:10px}
+.search{padding:10px 13px;border:2px solid var(--brand);box-shadow:0 0 0 4px var(--accent);border-radius:15px;min-height:60px;gap:9px}
+.search:focus-within{outline:2px solid var(--brand);outline-offset:3px}
+.search-icon{color:var(--brand);flex-shrink:0}
+.search input{font-size:1rem;min-width:0;min-height:36px}.search input::placeholder{color:var(--muted);opacity:1}
+.search-clear{border:0;min-width:44px;min-height:44px;border-radius:10px;background:var(--accent);color:var(--brand);font-size:1.1rem}.search-clear[hidden]{display:none}
+.worship-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 17px}
+.worship-tools .btn{min-width:0;white-space:normal;padding:10px 12px;min-height:64px;box-shadow:var(--shadow);gap:8px}
+.worship-tools .tool-icon{background:var(--accent);border:1px solid var(--line)}
+.worship-tools .tool-label{font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+.worship-tools .tool-caption{font-size:.72rem}
+.panel{border-radius:19px}.panel-head{background:var(--accent);color:var(--brand)}
+.entry{padding:15px 14px;min-height:66px}.entry strong{font-weight:700;line-height:1.55}.entry.active{box-shadow:inset 4px 0 var(--brand)}
+.number{border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.reader h2{font-family:DaiSerif,DaiMyanmar,Georgia,serif;color:var(--brand);line-height:1.5}
+.lyrics,.preview-line,.preface{font-family:var(--reading-font);font-kerning:normal;letter-spacing:0}
+.lyrics{font-size:var(--lyric);line-height:var(--lyric-line)}
+.about-settings{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}.about-settings summary{cursor:pointer;font-weight:700;color:var(--brand);min-height:44px;padding-block:8px}
+.swatch-fellowship{background:linear-gradient(120deg,#123e3b,#26735c)}.swatch-chapel{background:linear-gradient(120deg,#1b3053,#385f91)}.swatch-morning{background:linear-gradient(120deg,#753720,#a75d37)}.swatch-hymnal{background:linear-gradient(120deg,#38234f,#70498d)}
+@media(max-width:700px){
+ .top{padding:10px 12px;gap:8px}.top .title{font-size:.78rem;line-height:1.45}.top .title small{font-size:.66rem}.settings-button{padding:8px;min-height:46px;font-size:.78rem;gap:4px}
+ .top #theme{min-width:42px;padding:8px;font-size:.75rem}.hero{padding:22px 18px;min-height:130px}.hero h1{font-size:1.5rem}.hero p{max-width:80%}
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:17px 0 10px}.search{min-height:57px;padding:7px 9px}.search input{font-size:16px}.toolbar #add{font-size:.75rem;padding:8px;white-space:normal;max-width:105px}
+ .worship-tools{gap:6px;margin:12px 0 14px}.worship-tools .btn{flex-direction:column;align-items:center;text-align:center;padding:8px 4px;min-height:75px;gap:4px}.worship-tools .tool-label{font-size:.76rem}.worship-tools .tool-caption{display:none}
+ .reader{padding:20px 16px}.reader h2{font-size:1.4rem}.entry{min-height:64px}.settings-section select{font-size:16px}
+}
+@media(max-width:370px){.top .logo{width:30px;height:30px;flex-shrink:0}.top .logo svg{width:24px;height:24px}.top .title{font-size:.71rem}.top #theme{font-size:.68rem}.settings-button{font-size:.72rem}.toolbar{grid-template-columns:1fr}.toolbar #add{max-width:none;justify-self:end}}

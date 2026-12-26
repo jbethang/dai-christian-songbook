@@ -33,7 +33,7 @@ for f in dist.rglob('*'):
     if not re.fullmatch(r'[A-Za-z0-9_/-]+(?:\.[A-Za-z0-9_-]+)+',rel) or '..' in rel:
         continue
     if rel=='sw.js':continue
-    if f.suffix in {'.html','.js','.css','.woff','.woff2'} or rel in allowed_images or rel in {'manifest.json','catalog.json'}:
+    if f.suffix in {'.html','.js','.css','.woff','.woff2'} or rel in allowed_images or rel in {'manifest.json','catalog.json','fonts/LICENSE.txt'}:
         assets[rel]=f
 assert {'index.html','catalog.js','pwa-client.js','icon-192.png'}.issubset(assets)
 
