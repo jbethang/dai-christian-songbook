@@ -8,7 +8,7 @@
 **259 song lyrics · 108 supplied Sol-fa scores · Offline · Setlists · Bible and sermon notes**
 
 [![Download APK](https://img.shields.io/badge/ANDROID-DOWNLOAD_APK-218838?style=for-the-badge&logo=android)](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk)
-[![Web App](https://img.shields.io/badge/WEB-OPEN_APP-185abd?style=for-the-badge)](https://jbe-songbook.generousdumpling129.chatgpt.site)
+[![Web App](https://img.shields.io/badge/WEB-OPEN_APP-185abd?style=for-the-badge)](https://jbethang.github.io/dai-christian-songbook/)
 
 </div>
 
@@ -17,8 +17,8 @@
 | Platform | Install |
 | --- | --- |
 | Android phone/tablet 8.0+ | [Download signed APK](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk) |
-| iPhone/iPad | [Open in Safari](https://jbe-songbook.generousdumpling129.chatgpt.site) → Share → Add to Home Screen |
-| PC/Mac | [Open the web app](https://jbe-songbook.generousdumpling129.chatgpt.site) |
+| iPhone/iPad | [Open in Safari](https://jbethang.github.io/dai-christian-songbook/) → Share → Add to Home Screen |
+| PC/Mac | [Open the web app](https://jbethang.github.io/dai-christian-songbook/) |
 | Self-host | [Download Cloudflare-ready ZIP](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6-cloudflare-upload.zip) |
 | Integrity | [APK SHA-256](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk.sha256) |
 
@@ -27,6 +27,12 @@
 The app is free to download. No account is required to use the public web app or signed Android APK. First web installation requires an online connection. Physical-device testing and proofreading of marked unclear symbols remain open; this is the v1.6 review release, not a guarantee that there are no errors.
 
 **Android:** Open the downloaded APK and follow Android’s install prompts. Only install the APK from this official repository/release or the official web app. The APK includes the song catalog and works offline. iOS currently uses the installable web app; an App Store IPA is not supplied.
+
+## GitHub Pages
+
+Live site: https://jbethang.github.io/dai-christian-songbook/
+
+The public website publishes from the root of the `gh-pages` branch. For a new release, update `dist/` on `main` and regenerate its service worker and CSP, then publish those static files to `gh-pages` while retaining `.nojekyll`. Do not commit any signing keys or credentials. The release page hosts the separately signed APK.
 
 ## Deploy
 
