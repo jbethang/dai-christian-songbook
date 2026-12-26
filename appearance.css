@@ -50,3 +50,6 @@ body{font-family:var(--ui-font);background:var(--bg);line-height:1.7}
 @media(max-width:370px){.top .logo{width:30px;height:30px;flex-shrink:0}.top .logo svg{width:24px;height:24px}.top .title{font-size:.71rem}.top #theme{font-size:.68rem}.settings-button{font-size:.72rem}.toolbar{grid-template-columns:1fr}.toolbar #add{max-width:none;justify-self:end}}
 #browseGroups{white-space:normal;max-width:56%;overflow-wrap:anywhere;line-height:1.5}
 @media(max-width:480px){.group-bar{align-items:stretch;flex-direction:column}.group-bar #browseGroups{width:100%;max-width:none;min-height:44px}}
+.developer-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:12px}
+.developer-links a{display:flex;align-items:center;gap:8px;text-decoration:none;white-space:normal;overflow-wrap:anywhere;color:var(--brand);background:var(--accent)}
+.developer-links a:hover,.developer-links a:focus-visible{border-color:var(--brand);outline-offset:2px}
