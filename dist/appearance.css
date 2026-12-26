@@ -204,3 +204,34 @@ button.ui-icon.primary::before,a.ui-icon.primary::before{background:currentColor
 .hero-devotion blockquote{margin:0;min-width:0}.hero-devotion blockquote p{max-width:none;color:#8b2d3d;font-family:DaiMyanmar,Myanmar Text,system-ui,sans-serif;font-weight:650;font-size:clamp(.86rem,1.3vw,1.05rem);line-height:1.9;margin:0 0 8px;overflow-wrap:anywhere}
 .hero-devotion cite{display:block;color:#962e3e;font-style:normal;font-size:.85rem;font-weight:750}.hero-devotion small{display:block;color:#765f49;font-size:.68rem}
 @media(max-width:700px){.hero.hero-with-verse{grid-template-columns:minmax(0,1fr);gap:14px;padding:19px 15px}.hero-devotion{grid-template-columns:60px minmax(0,1fr);padding:11px 12px;gap:9px}.hero-devotion blockquote p{font-size:.88rem;line-height:1.8}.hero-with-verse .badge{font-size:.65rem}.hero-intro p{margin:6px 0 9px}}
+
+/* Six additional worship themes; ten total, each with light and dark appearance. */
+:root[data-template=rose]{--bg:#fff1f4;--surface:#fffafb;--text:#542f41;--muted:#76566a;--line:#ead1db;--brand:#a13b68;--accent:#fbe0eb;--hero-a:#75334e;--hero-b:#ae597e;--hero-gold:#ffe2b3}
+:root[data-theme=dark][data-template=rose]{--bg:#271721;--surface:#392331;--text:#f9e8f0;--muted:#e0b6cb;--line:#644454;--brand:#ffaed2;--accent:#503147;--hero-a:#54273e;--hero-b:#85425e;--hero-gold:#ffe2b3}
+.swatch-rose{background:linear-gradient(120deg,#75334e,#ae597e);}
+:root[data-template=ocean]{--bg:#eaf7fa;--surface:#fbffff;--text:#1b3e4b;--muted:#4f707a;--line:#cce4e8;--brand:#196c80;--accent:#dcf1f4;--hero-a:#12465a;--hero-b:#258a9b;--hero-gold:#fde4a5}
+:root[data-theme=dark][data-template=ocean]{--bg:#102029;--surface:#192f3b;--text:#e8f7fa;--muted:#a8d0dc;--line:#395563;--brand:#8be1ee;--accent:#284654;--hero-a:#163c52;--hero-b:#245c6b;--hero-gold:#fde4a5}
+.swatch-ocean{background:linear-gradient(120deg,#12465a,#258a9b);}
+:root[data-template=sand]{--bg:#faf5e7;--surface:#fffdf6;--text:#483c24;--muted:#75664d;--line:#e7dbc0;--brand:#88611c;--accent:#f4e9cb;--hero-a:#654b1d;--hero-b:#94752f;--hero-gold:#ffe4a0}
+:root[data-theme=dark][data-template=sand]{--bg:#211c14;--surface:#33291d;--text:#f9f1dd;--muted:#d9cca9;--line:#635339;--brand:#f5cf7c;--accent:#4c402a;--hero-a:#513c16;--hero-b:#78592a;--hero-gold:#ffe4a0}
+.swatch-sand{background:linear-gradient(120deg,#654b1d,#94752f);}
+:root[data-template=olive]{--bg:#f2f6e8;--surface:#fcfef6;--text:#2f4025;--muted:#586c4e;--line:#d8e3cb;--brand:#58732d;--accent:#e5edd3;--hero-a:#40542d;--hero-b:#748b42;--hero-gold:#f4dfa0}
+:root[data-theme=dark][data-template=olive]{--bg:#1b2216;--surface:#293324;--text:#eff6e7;--muted:#bbcea9;--line:#4c5e40;--brand:#c4e38e;--accent:#3b4d2c;--hero-a:#303f22;--hero-b:#536b34;--hero-gold:#f4dfa0}
+.swatch-olive{background:linear-gradient(120deg,#40542d,#748b42);}
+:root[data-template=sky]{--bg:#edf5ff;--surface:#fcfdff;--text:#263b56;--muted:#526a86;--line:#d2e1f1;--brand:#285eaa;--accent:#e0edff;--hero-a:#21497c;--hero-b:#557fb4;--hero-gold:#fff0b7}
+:root[data-theme=dark][data-template=sky]{--bg:#142033;--surface:#20324a;--text:#e9f3ff;--muted:#adc7e7;--line:#425c7d;--brand:#a6ccff;--accent:#304866;--hero-a:#1c3a62;--hero-b:#365f92;--hero-gold:#fff0b7}
+.swatch-sky{background:linear-gradient(120deg,#21497c,#557fb4);}
+:root[data-template=night]{--bg:#eff1f5;--surface:#fdfdff;--text:#303747;--muted:#616c80;--line:#d7dce5;--brand:#4d5d7a;--accent:#e5eaf1;--hero-a:#2b354c;--hero-b:#596983;--hero-gold:#ffe6ad}
+:root[data-theme=dark][data-template=night]{--bg:#181c27;--surface:#252c39;--text:#f0f2f7;--muted:#b9c4d7;--line:#434e64;--brand:#c9d7f9;--accent:#38455b;--hero-a:#242d41;--hero-b:#414f6a;--hero-gold:#ffe6ad}
+.swatch-night{background:linear-gradient(120deg,#2b354c,#596983);}
+.template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.template-card{min-height:110px;transition:box-shadow .15s,transform .15s}
+.template-card:hover{box-shadow:0 5px 12px #1820191a}
+.template-card.chosen{outline:2px solid var(--brand);outline-offset:2px}
+.template-card .swatch{min-height:52px}
+.template-card small{overflow-wrap:anywhere}
+.source-info{margin-top:16px;color:var(--muted);font-size:.82rem;border-radius:10px;padding:9px 12px;border:1px solid var(--line)}
+.source-info summary{cursor:pointer;color:var(--brand)}
+.source-info p{margin:6px 0}
+@media(max-width:365px){.template-grid{gap:7px}.template-card small{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.template-card{transition:none}}
