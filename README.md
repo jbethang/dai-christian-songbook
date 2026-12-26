@@ -1,6 +1,32 @@
-# Dai Christian Ng’äi Cauk — Self-hosting
+# DAI Christian Ng’äi Cauk — v1.6
 
-This is a static, installable web app (PWA). It does not require a backend or database. Android phones/tablets, iPhone and iPad can install it directly from a browser. The signed Android APK is available in Releases and in the deployed static directory. iPhone and iPad can use the web installation; no native IPA is supplied.
+<div align="center">
+<img src="dist/icon-192.png" width="112" alt="DAI Christian Songbook icon" />
+
+### Christian songbook for the Dai-speaking community
+
+**259 song lyrics · 108 supplied Sol-fa scores · Offline · Setlists · Bible and sermon notes**
+
+[![Download APK](https://img.shields.io/badge/ANDROID-DOWNLOAD_APK-218838?style=for-the-badge&logo=android)](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk)
+[![Web App](https://img.shields.io/badge/WEB-OPEN_APP-185abd?style=for-the-badge)](https://jbe-songbook.generousdumpling129.chatgpt.site)
+
+</div>
+
+## Downloads
+
+| Platform | Install |
+| --- | --- |
+| Android phone/tablet 8.0+ | [Download signed APK](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk) |
+| iPhone/iPad | [Open in Safari](https://jbe-songbook.generousdumpling129.chatgpt.site) → Share → Add to Home Screen |
+| PC/Mac | [Open the web app](https://jbe-songbook.generousdumpling129.chatgpt.site) |
+| Self-host | [Download Cloudflare-ready ZIP](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6-cloudflare-upload.zip) |
+| Integrity | [APK SHA-256](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.6/dai-songbook-v1.6.apk.sha256) |
+
+[All releases and release notes](https://github.com/jbethang/dai-christian-songbook/releases)
+
+The app is free to download. No account is required to use the public web app or signed Android APK. First web installation requires an online connection. Physical-device testing and proofreading of marked unclear symbols remain open; this is the v1.6 review release, not a guarantee that there are no errors.
+
+**Android:** Open the downloaded APK and follow Android’s install prompts. Only install the APK from this official repository/release or the official web app. The APK includes the song catalog and works offline. iOS currently uses the installable web app; an App Store IPA is not supplied.
 
 ## Deploy
 
