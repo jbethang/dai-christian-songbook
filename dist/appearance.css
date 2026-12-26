@@ -68,3 +68,19 @@ body{font-family:var(--ui-font);background:var(--bg);line-height:1.7}
 .tribute-body h4{color:var(--brand);margin:20px 0 8px;font-size:.95rem}
 .honor-names{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px}
 .honor-names li{background:var(--surface);border:1px solid var(--line);padding:7px 10px;border-radius:9px;overflow-wrap:anywhere;font-size:.84rem;line-height:1.6}
+/* One clear right-side search action. Android keyboard search uses the same form. */
+.toolbar{display:flex;align-items:stretch}
+.toolbar .search{flex:1;min-width:0;margin:0;padding:5px 6px 5px 14px;gap:5px;min-height:60px}
+.toolbar .search input{min-width:0;flex:1;min-height:44px;font-size:16px;outline:none}
+.toolbar .search input::-webkit-search-cancel-button{display:none}
+.search-submit{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:76px;min-height:46px;padding:6px 10px;border:0;border-radius:11px;background:var(--brand);color:var(--surface);font-weight:700;white-space:nowrap}
+.search-submit svg{flex-shrink:0}.search-submit:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.search-clear{min-width:44px;min-height:44px;flex-shrink:0}
+.song-search-status{padding:8px 12px;background:var(--accent);color:var(--brand);border-radius:9px;font-size:.84rem;font-weight:700;margin:4px 0 10px}.song-search-status[hidden]{display:none!important}
+.layout{scroll-margin-top:84px}
+@media(max-width:700px){
+ .toolbar{display:flex;flex-direction:column;gap:8px}.toolbar .search{order:-1;width:100%;min-height:58px;padding:5px 5px 5px 10px}.toolbar #add{align-self:flex-start;max-width:none;min-height:44px}
+ .search-submit{min-width:64px;min-height:46px;padding:6px 8px}.search-submit span{font-size:.8rem}
+ .toolbar .search input{font-size:16px}
+}
+@media(max-width:360px){.search-submit{min-width:46px;padding:7px}.search-submit span{display:none}.toolbar .search{gap:3px}.search-clear{min-width:40px}}

@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const search=require('../dist/song-search.js');
+const raw=fs.readFileSync(require('node:path').join(__dirname,'../dist/catalog.js'),'utf8');
+const songs=JSON.parse(raw.slice(raw.indexOf('=')+1).trim().replace(/;$/,'')).songs;
+const nums=q=>search.search(songs,q).map(s=>Number(s.number));
+for(const q of ['249','၂၄၉','0249','No. 249','song 249','နံပါတ် ၂၄၉'])assert.deepEqual(nums(q),[249],q);
+assert.equal(nums('Bawipa na Khyüktui Üng')[0],249);
+assert.equal(nums('Bawipa na Khyuktui Ung')[0],249);
+assert.equal(nums('Bawipa na Khyuktui')[0],249);
+assert.equal(nums('Jotaimah Hallelujah')[0],1);
+assert.equal(nums('Atangcaa Bawipa')[0],258);
+assert.equal(nums('very-nonexistent-zyzzzz').length,0);
+assert.equal(search.search(songs,' ').length,259);
+assert.equal(nums('1290').length,0);
+const edited=[{number:'900',id:'test',title:'Dai Ä Song',lyrics:'unique local words'}];assert.equal(search.search(edited,'dai a song')[0].id,'test');assert.equal(search.search(edited,'unique words')[0].id,'test');
+const t=Date.now(); for(let i=0;i<100;i++)search.search(songs,'Bawipa');console.log('Song search: numbers, Burmese digits, accents, title ranking, multiword, local edits, absent match passed; 100 cached searches in '+(Date.now()-t)+'ms.');
