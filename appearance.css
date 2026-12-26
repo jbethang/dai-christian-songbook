@@ -314,21 +314,25 @@ button.ui-icon.primary::before,a.ui-icon.primary::before{background:currentColor
 #projectionLyrics{text-shadow:0 2px 9px #061c29;line-height:1.48}
 .projection-head strong{text-shadow:0 2px 5px #061c29}
 
-/* Gentle motion */
-@keyframes songbook-arrive { from { opacity: .72; transform: translateY(5px) } to { opacity: 1; transform: none } }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-intro, .hero-with-verse aside { animation: songbook-arrive .28s ease-out both }
-  .group-card, .entry, .template-card, .worship-tools .btn, .top .btn {
-    transition: transform .16s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease;
-  }
-  .group-card:active, .entry:active, .template-card:active, .worship-tools .btn:active, .top .btn:active { transform: scale(.985) }
-  @media (hover:hover) and (pointer:fine) {
-    .group-card:hover, .template-card:hover, .worship-tools .btn:hover { transform: translateY(-2px) }
-  }
-  dialog[open]:not(#projectionDialog) { animation: songbook-arrive .18s ease-out both }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-intro, .hero-with-verse aside, .group-card, .entry, .template-card, .worship-tools .btn, .top .btn, dialog {
-    animation: none !important; transition: none !important; transform: none !important;
-  }
+
+/* Visible, one-shot motion: no movement in lyrics or projection. */
+@keyframes songbook-arrive { from { opacity: .25; translate: 0 16px } to { opacity: 1; translate: 0 0 } }
+@keyframes songbook-cross-draw { from { stroke-dasharray: 300; stroke-dashoffset: 300; opacity:.35 } to { stroke-dasharray:300; stroke-dashoffset:0; opacity:1 } }
+@keyframes songbook-icon-bloom { from { transform:scale(.72) rotate(-7deg);opacity:.55 } 65% { transform:scale(1.10) rotate(2deg);opacity:1 } to { transform:scale(1) rotate(0);opacity:1 } }
+@keyframes songbook-list-in { from { opacity:.15;transform:translateY(12px) } to { opacity:1;transform:translateY(0) } }
+.hero-intro { animation:songbook-arrive .85s cubic-bezier(.2,.75,.23,1) both }
+.hero-devotion .hero-symbol path:first-child { animation:songbook-cross-draw 1.25s ease-out both }
+.top .logo img { animation:songbook-icon-bloom 1.15s ease-out both }
+.group-list[open] .group-card, #list.motion-list .entry:nth-child(-n+12) { animation:songbook-list-in .55s ease-out both }
+.group-list[open] .group-card:nth-child(2n), #list.motion-list .entry:nth-child(2n) { animation-delay:.07s }
+.group-list[open] .group-card:nth-child(3n), #list.motion-list .entry:nth-child(3n) { animation-delay:.14s }
+.group-card,.entry,.template-card,.worship-tools .btn,.top .btn { transition:transform .20s ease,box-shadow .22s ease,background-color .22s ease,border-color .22s ease }
+.group-card:active,.entry:active,.template-card:active,.worship-tools .btn:active,.top .btn:active { transform:scale(.95);box-shadow:inset 0 0 0 2px var(--brand) }
+@media (hover:hover) and (pointer:fine) { .group-card:hover,.template-card:hover,.worship-tools .btn:hover { transform:translateY(-3px) } }
+dialog[open]:not(#projectionDialog) { animation:songbook-arrive .35s ease-out both }
+.motion-preview { display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px }
+.motion-preview img { width:44px;height:44px;border-radius:10px;object-fit:contain }
+.motion-preview img.previewing { animation:songbook-icon-bloom 1.15s ease-out both }
+@media(prefers-reduced-motion:reduce) {
+  .hero-intro,.hero-devotion .hero-symbol path,.top .logo img,.group-card,.entry,.template-card,.worship-tools .btn,.top .btn,dialog,.motion-preview img { animation:none!important;transition:none!important;translate:none!important;transform:none!important }
 }
