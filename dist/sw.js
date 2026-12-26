@@ -1,8 +1,8 @@
 'use strict';
 // Cache only the signed-off static release files. Never cache arbitrary URLs, private notes, or feedback requests.
-const RELEASE = "730588c3e6d996059c75";
+const RELEASE = "e15a164d51817295b7e9";
 const FILES = {
-  "appearance.css": "c04b874af52a1c855c95a9e2c550f2a096b7bfcabef5dee6ebdc03f24d0e6a6e",
+  "appearance.css": "0b3813de91c34d186cb61cc4c9d9b444b817eb1427753f7b9659fc93407c7e54",
   "apple-touch-icon.png": "087a3962cd627057d8ea46d7461cd68b3f58b174b9e37c0f1576a78112fdd733",
   "catalog.js": "b9612f565307c11f1e351dcf8c76464f9d37709da5287a911eadad789ed15051",
   "fonts/NotoSans-Bold.woff": "366ca415e5c174e5aeef3795dced409231e8e34165ecb242d352513305a5e8be",
@@ -15,7 +15,7 @@ const FILES = {
   "icon-512.png": "3e978a9a3d29b1b89910746a3931f4c7871a3bc056bd504bcafb3be276732d83",
   "icon-maskable-512.png": "480be0057774c3c2ebe8394238e33317da2b3cea38758fa54b07350c06d06e51",
   "icon.svg": "c79b289b73096e8a7c9107deb02eeeba1e39629a5a8e8fc69e06f24bfee041c1",
-  "index.html": "74fdb52bc42cbeaac6251c9ab53c2e7b98906574c21249a8d1f0fca322069060",
+  "index.html": "25f5987267c74c012e50ab0879d3a339d6de83a6f3ddf9f51de81c539ed27668",
   "manifest.json": "b428d74464ec5bbafe40a3f4a4c3f84c9c6820e2d856b30257e668365c17104b",
   "pwa-client.js": "2fb61ec53a61f9abc4aaf858e0785da87f144588ba2dc4fe4ff37ee24229b4e1",
   "smart-assistant.js": "8355b90ed4fdd5df8cdea8197c66227b56e457459cc5f6ff8006e9686b8bc66a",
