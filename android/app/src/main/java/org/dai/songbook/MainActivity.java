@@ -155,10 +155,14 @@ public final class MainActivity extends Activity {
         boolean gmail = "https".equals(uri.getScheme()) && "mail.google.com".equals(uri.getHost())
             && uri.getUserInfo() == null && (uri.getPort() == -1 || uri.getPort() == 443)
             && "/mail/".equals(uri.getPath()) && "jbethang@gmail.com".equals(uri.getQueryParameter("to"));
-        if (!email && !gmail) return;
+        boolean github = "https".equals(uri.getScheme()) && "github.com".equals(uri.getHost())
+            && uri.getUserInfo() == null && (uri.getPort() == -1 || uri.getPort() == 443)
+            && uri.getQuery() == null && uri.getFragment() == null
+            && ("/jbethang".equals(uri.getPath()) || "/jbethang/dai-christian-songbook".equals(uri.getPath()));
+        if (!email && !gmail && !github) return;
         // User must confirm this external handoff and then press send themselves.
-        new AlertDialog.Builder(this).setTitle("Open feedback draft?")
-            .setMessage("Your draft opens in your email app or browser. Nothing is sent automatically.")
+        new AlertDialog.Builder(this).setTitle(github ? "Open GitHub?" : "Open feedback draft?")
+            .setMessage(github ? "This opens the developer’s public GitHub page in your browser." : "Your draft opens in your email app or browser. Nothing is sent automatically.")
             .setNegativeButton("Cancel", null)
             .setPositiveButton("Open", (dialog, which) -> {
                 try { startActivity(new Intent(email ? Intent.ACTION_SENDTO : Intent.ACTION_VIEW, uri)); }
