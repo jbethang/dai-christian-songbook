@@ -194,3 +194,13 @@ button.ui-icon.primary::before,a.ui-icon.primary::before{background:currentColor
 .swatch .cross-design::before{background:#f9df9f}
 :root[data-theme=dark] .worship-tools .tool-icon[data-icon]{border-color:color-mix(in srgb,var(--icon-ink) 35%,transparent)}
 @media(prefers-reduced-motion:reduce){.worship-tools .btn{transition:none}}
+
+/* Psalm 100:2 — a quiet scripture card beside the cross. */
+.hero.hero-with-verse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);gap:22px;align-items:center;padding:26px 24px}
+.hero-intro{min-width:0}.hero-intro p{max-width:none;margin:10px 0 13px}
+.hero-with-verse .badge{display:inline-flex;width:max-content;align-self:auto;background:#0002;margin:0;padding:4px 10px;letter-spacing:.04em;font-size:.72rem}
+.hero-devotion{min-width:0;display:grid;grid-template-columns:clamp(58px,7vw,104px) minmax(0,1fr);align-items:center;gap:12px;padding:16px;border-radius:17px;border:1px solid #ebd2a5;background:#fff7e7;color:#8b2d3d;box-shadow:0 7px 18px #10292022}
+.hero-devotion .hero-symbol{position:static;transform:none;display:block;width:100%;height:auto;color:#957024;opacity:1;z-index:auto}
+.hero-devotion blockquote{margin:0;min-width:0}.hero-devotion blockquote p{max-width:none;color:#8b2d3d;font-family:DaiMyanmar,Myanmar Text,system-ui,sans-serif;font-weight:650;font-size:clamp(.86rem,1.3vw,1.05rem);line-height:1.9;margin:0 0 8px;overflow-wrap:anywhere}
+.hero-devotion cite{display:block;color:#962e3e;font-style:normal;font-size:.85rem;font-weight:750}.hero-devotion small{display:block;color:#765f49;font-size:.68rem}
+@media(max-width:700px){.hero.hero-with-verse{grid-template-columns:minmax(0,1fr);gap:14px;padding:19px 15px}.hero-devotion{grid-template-columns:60px minmax(0,1fr);padding:11px 12px;gap:9px}.hero-devotion blockquote p{font-size:.88rem;line-height:1.8}.hero-with-verse .badge{font-size:.65rem}.hero-intro p{margin:6px 0 9px}}
