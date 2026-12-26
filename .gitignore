@@ -1,0 +1,12 @@
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.idsig
+.env
+.env.*
+local.properties
+.gradle/
+build/
+__pycache__/
+.DS_Store

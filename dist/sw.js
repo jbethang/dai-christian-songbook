@@ -1,0 +1,83 @@
+'use strict';
+// Cache only the signed-off static release files. Never cache arbitrary URLs, private notes, or feedback requests.
+const RELEASE = "4587b2d96e41fcd329bf";
+const FILES = {
+  "apple-touch-icon.png": "801a1c857b02d1e067a40c1aacd9eddd531c8a99e592556bafc68e6a4baa17fe",
+  "catalog.js": "f801cd98503088a13fbc45f21174face7d7bb4cdedcd72b438183c0a13bb6991",
+  "icon-192.png": "8f1de118d20c01101882c08af0a7057ec222bae43e8e344470c74b9d0f64afc4",
+  "icon-512.png": "c577fdb30a98bb4e726a898cbe5d884bde3f27644ba3e6a5106dadb26e293892",
+  "icon-maskable-512.png": "6969085155a6b1986b092dfcccc1d27b38d2d5c7bf269364ad9c9fc1b220cae7",
+  "icon.svg": "d3a9a992fbfa6d5c95459b572c3c9bfb219287b714b19a25ae8eb3188b7672a6",
+  "index.html": "ca9ee0e173ba85ae2f502456a114ef2c4f2117ba3fffd0fe639cd59984683947",
+  "manifest.json": "b428d74464ec5bbafe40a3f4a4c3f84c9c6820e2d856b30257e668365c17104b",
+  "pwa-client.js": "2fb61ec53a61f9abc4aaf858e0785da87f144588ba2dc4fe4ff37ee24229b4e1"
+};
+const SCOPE = self.registration.scope;
+const PREFIX = 'dai-songbook:' + SCOPE + ':';
+const CACHE = PREFIX + RELEASE;
+const URLS = new Map(Object.entries(FILES).map(([path, hash]) => [new URL(path, SCOPE).href, hash]));
+const HOME = new URL('index.html', SCOPE).href;
+const ROOT = new URL('.', SCOPE).href;
+async function digest(bytes) {
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2, '0')).join('');
+}
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      for (const [url, expected] of URLS) {
+        const response = await fetch(url, {cache:'reload', credentials:'same-origin', redirect:'error'});
+        if (!response.ok || response.type !== 'basic' || await digest(await response.clone().arrayBuffer()) !== expected) {
+          throw new Error('Release file unavailable or incomplete');
+        }
+        await cache.put(url, response);
+      }
+    } catch (err) {
+      await caches.delete(CACHE);
+      throw err;
+    }
+  })());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('message', event => {
+  if (!event.source?.url?.startsWith(SCOPE)) return;
+  if (event.data?.type === 'ACTIVATE_DAI_UPDATE') self.skipWaiting();
+  if (event.data?.type === 'CHECK_DAI_CACHE' && event.ports?.[0]) {
+    event.waitUntil((async () => {
+      try {
+        const cache = await caches.open(CACHE);
+        const cached = await Promise.all(Array.from(URLS.keys(), key => cache.match(key, {ignoreVary:true})));
+        event.ports[0].postMessage({ready:cached.every(Boolean)});
+      } catch { event.ports[0].postMessage({ready:false}); }
+    })());
+  }
+});
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== new URL(SCOPE).origin) return;
+  const isHome = event.request.mode === 'navigate' && (url.pathname === new URL(ROOT).pathname || url.pathname === new URL(HOME).pathname);
+  const key = isHome ? HOME : url.href;
+  if (!URLS.has(key)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(key, {ignoreVary:true});
+    if (cached) return cached;
+    // Recover an evicted resource only if its bytes match this exact release.
+    try {
+      const response = await fetch(key, {cache:'reload', credentials:'same-origin', redirect:'error'});
+      if (!response.ok || await digest(await response.clone().arrayBuffer()) !== URLS.get(key)) throw new Error('Release unavailable');
+      await cache.put(key, response.clone());
+      return response;
+    } catch {
+      return new Response('Offline copy unavailable. Reconnect and reopen the app.', {status:503, headers:{'Content-Type':'text/plain; charset=utf-8'}});
+    }
+  })());
+});

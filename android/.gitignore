@@ -1,0 +1,9 @@
+.gradle/
+local.properties
+**/build/
+app/src/main/assets/
+app/src/main/res/mipmap-hdpi/ic_launcher.png
+asset-build.json
+output/
+*.jks
+*.keystore
