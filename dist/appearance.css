@@ -84,3 +84,28 @@ body{font-family:var(--ui-font);background:var(--bg);line-height:1.7}
  .toolbar .search input{font-size:16px}
 }
 @media(max-width:360px){.search-submit{min-width:46px;padding:7px}.search-submit span{display:none}.toolbar .search{gap:3px}.search-clear{min-width:40px}}
+/* Full-width hymn reading view for singing on phone, tablet and desktop. */
+.reader-mode-bar[hidden]{display:none!important}
+html[data-reader-mode=full] body>header{display:none}
+html[data-reader-mode=full] main{max-width:none;padding:0 max(12px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+html[data-reader-mode=full] main>:not(.layout):not(.reader-mode-bar){display:none!important}
+html[data-reader-mode=full] .layout{display:block;max-width:1200px;margin:0 auto;padding:12px 0 24px}
+html[data-reader-mode=full] .layout>.panel:not(#reader){display:none}
+.reader-mode-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);padding:max(10px,env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);margin:0 -12px}
+.reading-back{color:var(--brand);background:var(--accent);font-weight:750;flex-shrink:0}
+.reading-mode-title{flex:1;min-width:0;font-weight:750;color:var(--brand);font-size:.94rem;line-height:1.45;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reading-size-controls{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.reading-size-controls .btn{min-width:44px;min-height:44px;padding:7px 9px}
+html[data-reader-mode=full] #reader{min-height:100vh;min-height:calc(100dvh - 80px);width:100%;padding:clamp(15px,3vw,38px);border-radius:17px;overflow:visible;box-shadow:none}
+html[data-reader-mode=full] #reader h2{font-size:clamp(1.35rem,3vw,2.1rem);line-height:1.4}
+html[data-reader-mode=full] #reader .lyrics{font-size:var(--lyric);line-height:var(--lyric-line);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:12px 0 24px;color:var(--text)}
+html[data-reader-mode=full] #reader .controls button{min-height:44px}
+html[data-reader-mode=full] #reader .score-panel{max-width:100%;overflow:hidden}
+html[data-reader-mode=full] #reader .worship-reader{margin-top:0}
+@media(max-width:700px){.reader-mode-bar{flex-wrap:wrap;gap:6px;padding-inline:10px}.reading-back{font-size:.83rem;padding:8px 10px}.reading-mode-title{order:3;flex-basis:100%;font-size:.86rem;padding:4px 3px;line-height:1.4}.reading-size-controls .btn{min-width:44px;padding:6px 8px}.reader-mode-bar .btn{min-height:44px}
+ html[data-reader-mode=full] main{padding-right:max(7px,env(safe-area-inset-right));padding-left:max(7px,env(safe-area-inset-left))}
+ html[data-reader-mode=full] #reader{padding:18px 13px;border-radius:10px}
+ html[data-reader-mode=full] #reader .controls{gap:6px;flex-wrap:wrap}
+ html[data-reader-mode=full] .reader-mode-bar{margin:0 -7px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
