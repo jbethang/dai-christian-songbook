@@ -290,3 +290,19 @@ button.ui-icon.primary::before,a.ui-icon.primary::before{background:currentColor
 .entry[data-group-color].active .number{background:var(--group-ink);color:var(--group-wash);border-color:var(--group-ink)}
 .reader[data-group-color] h2{color:var(--group-ink)}
 .group-card:focus-visible,.entry:focus-visible{outline:2px solid var(--group-ink,var(--brand));outline-offset:2px}
+
+/* Presentation: projector-friendly single/multiple-song slides and offline downloads. */
+.worship-tools [hidden]{display:none!important}
+#smartCreate{display:none!important}
+.worship-tools .tool-icon[data-icon=full]{--icon-ink:#876418;--icon-wash:#fcf1d2}
+:root[data-theme=dark] .worship-tools .tool-icon[data-icon=full]{--icon-ink:#f5d37c;--icon-wash:#483d21}
+.presentation-options select,.presentation-options input{width:100%;min-height:46px}
+.presentation-actions{display:grid;gap:8px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.presentation-actions .btn{min-height:46px;text-align:center}
+#projectionDialog{margin:0;padding:0;border:0;border-radius:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;background:#102e31;color:#fffaf1;overflow:auto}
+.projection-stage{min-height:100%;display:flex;flex-direction:column;padding:clamp(12px,3vw,45px);gap:14px;box-sizing:border-box}
+.projection-head,.projection-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#f2d59e}
+.projection-head strong{font-size:clamp(1rem,2vw,1.65rem);overflow-wrap:anywhere;flex:1}
+.projection-head>div{display:flex;gap:6px}.projection-nav{justify-content:center}.projection-nav .btn{min-height:44px}
+#projectionLyrics{flex:1;display:grid;align-content:center;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;font-family:var(--reading-font);font-size:clamp(1.2rem,3.5vw,3.5rem);line-height:1.6;color:#fffaf1;padding:8px 0}
+@media(max-width:600px){.projection-stage{min-height:100dvh}.projection-head{flex-wrap:nowrap}.projection-head strong{font-size:.95rem}.projection-nav{gap:9px}}
