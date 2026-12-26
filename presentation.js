@@ -8,7 +8,7 @@ const block=n=>new Uint8Array(n);const w16=(b,i,n)=>new DataView(b.buffer).setUi
 function zipStore(parts){
  const locals=[],central=[];let offset=0,centralSize=0;
  for(const [name,text] of Object.entries(parts)){
-  const nameBytes=enc.encode(name),body=enc.encode(text),sum=crc(body),lh=block(30),ch=block(46);
+  const nameBytes=enc.encode(name),body=typeof text==="string"?enc.encode(text):text,sum=crc(body),lh=block(30),ch=block(46);
   w32(lh,0,0x04034b50);w16(lh,4,20);w16(lh,6,0x800);w16(lh,12,33);w32(lh,14,sum);w32(lh,18,body.length);w32(lh,22,body.length);w16(lh,26,nameBytes.length);
   w32(ch,0,0x02014b50);w16(ch,4,20);w16(ch,6,20);w16(ch,8,0x800);w16(ch,14,33);w32(ch,16,sum);w32(ch,20,body.length);w32(ch,24,body.length);w16(ch,28,nameBytes.length);w32(ch,42,offset);
   locals.push(lh,nameBytes,body);central.push(ch,nameBytes);offset+=lh.length+nameBytes.length+body.length;centralSize+=ch.length+nameBytes.length;
@@ -23,16 +23,16 @@ function slides(songs){
   const lines=String(song.lyrics).split(/\r\n|\r|\n/);
   let chunk=[];
   const flush=()=>{if(chunk.length){out.push({title:(song.number?'No. '+song.number+' · ':'')+song.title,lines:chunk.slice()});chunk=[]}};
-  for(const line of lines){if(chunk.length>=6){flush()}chunk.push(line);}
+  for(const line of lines){if(chunk.length>=6)flush();chunk.push(line);if(!line.trim()&&chunk.some(x=>x.trim()))flush();}
   flush();
  }
  if(!out.length)throw Error('No lyrics available.');if(out.length>500)throw Error('Choose fewer songs (500 slide maximum).');
  return out;
 }
-function makePptx(items,template=root.DaiPptxTemplate){
+function makePptx(items,template=root.DaiPptxTemplate,theme="cross"){
  if(!template)throw Error('Presentation template not loaded.');
  if(!items.length||items.length>500)throw Error('Invalid slide count.');
- const parts={...template}, relType='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+ const parts={...template},art=root.DaiProjectionThemes?.[theme],bgRel='rIdWorshipBackground';if(art)parts['ppt/media/worship-background.png']=Uint8Array.from(atob(art.png),c=>c.charCodeAt(0));const relType='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
  const sIDs=[],rels=[],types=[];
  const rootSlide=template['ppt/slides/slide1.xml'],slideRel=template['ppt/slides/_rels/slide1.xml.rels'],notes=template['ppt/notesSlides/notesSlide1.xml'],notesRel=template['ppt/notesSlides/_rels/notesSlide1.xml.rels'];
  for(const [i,item] of items.entries()){
@@ -42,6 +42,7 @@ function makePptx(items,template=root.DaiPptxTemplate){
   const lyricXml=item.lines.map(line=>lyricParagraph.replace('<a:t>LYRICS</a:t>','<a:t xml:space="preserve">'+xml(line)+'</a:t>')).join('');
   parts['ppt/slides/slide'+num+'.xml']=rootSlide.replace(lyricParagraph,()=>lyricXml).replace('<a:t>TITLE</a:t>',()=>'<a:t>'+xml(item.title)+'</a:t>').replace('<a:t>FOOTER</a:t>',()=>'<a:t>DAI CHRISTIAN NG’ÄI CAUK   ·   '+num+' / '+items.length+'</a:t>').replace('name="Slide 1"','name="Slide '+num+'"');
   parts['ppt/slides/_rels/slide'+num+'.xml.rels']=slideRel.replace('notesSlide1.xml','notesSlide'+num+'.xml');
+  if(art){parts['ppt/slides/slide'+num+'.xml']=parts['ppt/slides/slide'+num+'.xml'].replace(/<p:bg>.*?<\/p:bg>/s,'<p:bg><p:bgPr><a:blipFill><a:blip r:embed="'+bgRel+'"/><a:stretch><a:fillRect/></a:stretch></a:blipFill><a:effectLst/></p:bgPr></p:bg>');parts['ppt/slides/_rels/slide'+num+'.xml.rels']=parts['ppt/slides/_rels/slide'+num+'.xml.rels'].replace('</Relationships>','<Relationship Id="'+bgRel+'" Type="'+relType+'image" Target="../media/worship-background.png"/></Relationships>');}
   parts['ppt/notesSlides/notesSlide'+num+'.xml']=notes;
   parts['ppt/notesSlides/_rels/notesSlide'+num+'.xml.rels']=notesRel.replace('slide1.xml','slide'+num+'.xml');
   sIDs.push('<p:sldId id="'+(256+i)+'" r:id="rId'+rid+'"/>');
@@ -55,7 +56,13 @@ function makePptx(items,template=root.DaiPptxTemplate){
  return zipStore(parts);
 }
 function fileName(song,ext){let number=String(song?.number||'songs').replace(/[^0-9a-zA-Z_-]/g,'');return 'dai-song-'+(number||'songs')+'.'+ext}
-function download(data,mime,name){const blob=new Blob([data],{type:mime});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+function download(data,mime,name){
+ if(root.DaiNative&&typeof root.DaiNative.postMessage==='function'){
+  const kind=name.endsWith('.pptx')?'pptx':'txt';let content=data;
+  if(kind==='pptx'){if(!(data instanceof Uint8Array)||data.length>12*1024*1024)throw Error('Presentation exceeds 12 MB.');let raw='';for(let i=0;i<data.length;i+=16384)raw+=String.fromCharCode(...data.subarray(i,i+16384));content=btoa(raw)}
+  root.DaiNative.postMessage(JSON.stringify({action:'download',kind,filename:name,data:content}));return;
+ }
+ const blob=new Blob([data],{type:mime});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
 const api={slides,makePptx,fileName,download};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DaiPresentation=api;
 })(typeof window!=='undefined'?window:globalThis);
