@@ -1,0 +1,7 @@
+Songbook/Web/
+Songbook/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+__pycache__/

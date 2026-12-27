@@ -17,7 +17,7 @@
 | Platform | Install |
 | --- | --- |
 | Android phone/tablet 8.0+ (Church v1.13.7) | [Download signed APK](https://github.com/jbethang/dai-christian-songbook/raw/refs/heads/gh-pages/downloads/dai-songbook-v1.13.7-android.apk) |
-| iPhone/iPad | [Open in Safari](https://jbethang.github.io/dai-christian-songbook/) → Share → Add to Home Screen |
+| iPhone/iPad | [Install from Safari](https://jbethang.github.io/dai-christian-songbook/) → Share → Add to Home Screen · [Native iOS Xcode project (v1.13.7)](ios/README.md) |
 | PC/Mac | [Open the web app](https://jbethang.github.io/dai-christian-songbook/) |
 | Self-host | [Download v1.13.7 Cloudflare-ready ZIP](https://github.com/jbethang/dai-christian-songbook/releases/download/v1.13.7/dai-songbook-v1.13.7-web-upload.zip) |
 | Integrity | [APK SHA-256](https://github.com/jbethang/dai-christian-songbook/raw/refs/heads/gh-pages/downloads/dai-songbook-v1.13.7-android.apk.sha256) |
@@ -26,7 +26,7 @@
 
 Web v1.13.2 adds ten selectable themes, 21 uniquely color-coded song categories, and preserves locally stored preferences, hides ambiguous score drafts from normal reading while retaining source data, and includes the Burmese rendering of Psalm 100:2 next to the cross, and includes a 15-color soft, Christian-inspired vector icon palette, a cross-and-hymnal app logo, and a clearer toggleable full-width reading mode. Presentation replaces the visible Plan Worship shortcut without deleting saved setlists. Choose existing song lyrics for projector slides or download a PowerPoint (.pptx) or UTF-8 text (.txt) locally. Twelve locally bundled Christian projector backgrounds (six original vector artworks and six licensed historical artworks/photographs; see [credits](release-tools/projection-art/SOURCES.md))—including cross, dove, Jesus illustration, mountains/lake, chapel windows and fellowship—can also be embedded into PowerPoint. The app is free to download. No account is required to use the public web app or signed Android APK. First web installation requires an online connection. Physical-device testing and proofreading of marked unclear symbols remain open; the current web and Church Android release is v1.13.7. Physical-device compatibility is not guaranteed.
 
-**Android:** Open the downloaded APK and follow Android’s install prompts. Only install the APK from this official repository/release or the official web app. The APK includes the song catalog and works offline. iOS currently uses the installable web app; an App Store IPA is not supplied.
+**Android:** Open the downloaded APK and follow Android’s install prompts. Only install the APK from this official repository/release or the official web app. The APK includes the song catalog and works offline. **iOS:** Use the installable Safari web app now, or build the native iPhone/iPad project in [ios/](ios/README.md) on a Mac using Xcode. The native project targets iOS/iPadOS 16+ and bundles the current offline catalog. A signed public IPA or App Store release is not supplied.
 
 The v1.13.7 web update adds visible one-shot interface motion and a replayable animation preview with reduced-motion support; reading and presentation text remain still.
 
