@@ -68,4 +68,4 @@ The new application ID is `org.dai.songbook.worship`, intentionally separate fro
 ## v1.13.4 Church edition
 Package ID: `org.dai.songbook.church`. This signed APK coexists with both earlier packages; it does not replace them. Import the JSON backup from the previous installation to carry forward personal data. The release bundles the v1.13.4 interface and reuses the verified v1.13.2 compiled native code (DEX unchanged). Future Church updates must retain this app ID and private release signing key.
 
-The v1.13.5 Church update uses the same identity and signing key; includes a visible entrance/group animation and Settings animation preview.
+The v1.13.6 Church update uses the same identity and signing key; includes a visible entrance/group animation and Settings animation preview.

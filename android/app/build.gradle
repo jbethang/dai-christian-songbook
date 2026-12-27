@@ -9,8 +9,8 @@ android {
         applicationId 'org.dai.songbook.church'
         minSdk 26
         targetSdk 35
-        versionCode 11305
-        versionName '1.13.5'
+        versionCode 11306
+        versionName '1.13.6'
     }
     buildTypes {
         release {

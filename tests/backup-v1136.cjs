@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const index=fs.readFileSync('dist/index.html','utf8'),start=index.indexOf('const base=new Map('),end=index.indexOf('let songs=CATALOG.songs');
+const a=index.indexOf('const emptyWorship='),b=index.indexOf('let worship=emptyWorship()');
+const merge=index.match(/function mergeWorshipData\(incoming\)\{[^\n]+/)[0];
+const c=vm.createContext({CATALOG:{songs:[{id:'s1',title:'Test song',number:'1',lyrics:'sample text',favorite:false,verified:false}],aliases:{}}});
+vm.runInContext(index.slice(start,end)+'\n'+index.slice(a,b)+'\nlet worship=emptyWorship();\n'+merge+'\nthis.run=()=>{const seed=CATALOG.songs,changed=[{...seed[0],favorite:true}];const saved=JSON.parse(JSON.stringify(buildSongChanges(changed,new Set())));const restored=applySongChanges(seed,new Set(),saved);const notes={setlists:[{id:"l1",name:"Sunday",songIds:["s1"]}],notes:[{id:"n1",date:"2026-12-27",title:"Test note",reference:"",body:"Test",updated:1}],active:{id:"l1",index:0}};const result=mergeWorshipData(JSON.parse(JSON.stringify(notes)));return JSON.stringify({saved,restored:restored.songs,result})};',c);
+const d=JSON.parse(c.run());assert(d.saved.changes.s1.favorite);assert(d.restored[0].favorite);assert.equal(d.restored[0].lyrics,'sample text');assert.equal(d.result.setlists[0].songIds[0],'s1');assert.equal(d.result.notes[0].body,'Test');assert.equal(d.result.active.index,0);console.log('Synthetic favorites, notes, setlist and original text backup round-trip passed (6 assertions).');
