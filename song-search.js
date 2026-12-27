@@ -15,7 +15,7 @@
  function search(songs,raw){
   const q=query(raw);if(!q)return songs.slice();
   const number=q.match(/^(?:(?:no|number|song|hymn|သီချင်း|နံပါတ်)\s*)*(\d{1,5})$/u);
-  if(number){const n=Number(number[1]);return songs.filter(s=>/^\d+$/.test(index(s).number)&&Number(index(s).number)===n);}
+  if(number){const n=Number(number[1]);return songs.filter(s=>{const number=normalize(s.number);return /^\d+$/.test(number)&&Number(number)===n;});}
   const terms=q.split(/\s+/).filter(Boolean);
   return songs.map(song=>{
    const d=index(song);

@@ -1,8 +1,8 @@
 'use strict';
 // Cache only the signed-off static release files. Never cache arbitrary URLs, private notes, or feedback requests.
-const RELEASE = "b931cc2b96bc7e97b23b";
+const RELEASE = "761c1600e78a112440d8";
 const FILES = {
-  "appearance.css": "92e9ad4d76be8a2a3ea186e0e405af02092f52fef160db9cf7642ed65996fdd5",
+  "appearance.css": "b8f14a552b6edd4886c252d329337d3d37c6b730d2bbcc99a340d5a1f7242613",
   "apple-touch-icon.png": "087a3962cd627057d8ea46d7461cd68b3f58b174b9e37c0f1576a78112fdd733",
   "catalog.js": "b9612f565307c11f1e351dcf8c76464f9d37709da5287a911eadad789ed15051",
   "fonts/NotoSans-Bold.woff": "366ca415e5c174e5aeef3795dced409231e8e34165ecb242d352513305a5e8be",
@@ -15,14 +15,14 @@ const FILES = {
   "icon-512.png": "3e978a9a3d29b1b89910746a3931f4c7871a3bc056bd504bcafb3be276732d83",
   "icon-maskable-512.png": "480be0057774c3c2ebe8394238e33317da2b3cea38758fa54b07350c06d06e51",
   "icon.svg": "c79b289b73096e8a7c9107deb02eeeba1e39629a5a8e8fc69e06f24bfee041c1",
-  "index.html": "c30ee902b320ebae1f444d94939b79333c51fd7241c79a367bf90d5ff4e903b5",
+  "index.html": "a8165967360efc57b0be38b2b345e6efff6ef13ebe76fd77ab85a090e4514f1a",
   "manifest.json": "b428d74464ec5bbafe40a3f4a4c3f84c9c6820e2d856b30257e668365c17104b",
   "presentation-template.js": "41c033648602914c91d94f9a280f2ec267d9ce05198ed6136185a5f606182141",
   "presentation.js": "19624b0933e8e1debcc26446414b94e73cb13a71e2df289c2adadc7eee701ec0",
   "projection-backgrounds.js": "bf58a6506a12005aeac3d707556a8880551de8b30c22c6a6e0fff7c8437f87f2",
   "pwa-client.js": "2fb61ec53a61f9abc4aaf858e0785da87f144588ba2dc4fe4ff37ee24229b4e1",
   "smart-assistant.js": "8355b90ed4fdd5df8cdea8197c66227b56e457459cc5f6ff8006e9686b8bc66a",
-  "song-search.js": "df33a2975746ad3cf9ade8e9e80dca58107f65f797b38ee116c6ce324ea3c604"
+  "song-search.js": "2ad3cb33850b81b55312315ce600b9daf225edb957e2964a605c20d006fc7002"
 };
 const SCOPE = self.registration.scope;
 const PREFIX = 'dai-songbook:' + SCOPE + ':';
